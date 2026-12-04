@@ -1,0 +1,361 @@
+<app-header></app-header>
+
+<nav class="navbar bg-dark"
+    [style.background-color]="pos_header_message_color != '' ? pos_header_message_color : '#49ab43'">
+    <div class="page-title">
+        <a class="arrow-back" routerLink="/myorder">
+            <i class="feather-arrow-left"></i>
+        </a>
+        {{'Order Detail' | translate}}
+    </div>
+</nav>
+
+<section class="section-order-details">
+    <div class="container">
+        <div class="row">
+            <div class="col-sm-12">
+                <div *ngIf="!loaded">
+                    <div class="customer-details">
+                        <div class="col-lg-12 pt-1">
+                            <ngx-skeleton-loader
+                                [theme]="{ width: '150px',height:'25px', 'background-color':'#D3D3D3'}">
+                            </ngx-skeleton-loader>
+                            <p class="float-right">
+                                <ngx-skeleton-loader
+                                    [theme]="{ width: '70px',height:'25px', 'background-color':'#D3D3D3'}">
+                                </ngx-skeleton-loader>
+                            </p>
+                        </div>
+                        <div class="col-lg-12 border-bottom">
+                            <ngx-skeleton-loader
+                                [theme]="{ width: '150px',height:'20px',  'background-color':'#D3D3D3'}">
+                            </ngx-skeleton-loader>
+                            <p class="mb-1 orderno_text">
+                                <ngx-skeleton-loader
+                                    [theme]="{ width: '150px',height:'20px', 'background-color':'#D3D3D3'}">
+                                </ngx-skeleton-loader>
+                            </p>
+                            <ngx-skeleton-loader
+                                [theme]="{ width: '150px',height:'20px', 'background-color':'#D3D3D3'}">
+                            </ngx-skeleton-loader>
+                        </div>
+                        <div class="col-lg-12 border-bottom pt-1">
+                            <ngx-skeleton-loader
+                                [theme]="{ width: '150px',height:'25px',  'background-color':'#D3D3D3'}">
+                            </ngx-skeleton-loader>
+                            <p class="mb-1 orderno_text">
+                                <ngx-skeleton-loader
+                                    [theme]="{ width: '150px',height:'20px', 'background-color':'#D3D3D3'}">
+                                </ngx-skeleton-loader>
+                            </p>
+                            <div>
+                                <ngx-skeleton-loader
+                                    [theme]="{ width: '150px',height:'20px', 'background-color':'#D3D3D3'}">
+                                </ngx-skeleton-loader>
+                                <p class="float-right">
+                                    <ngx-skeleton-loader
+                                        [theme]="{ width: '70px',height:'20px', 'background-color':'#D3D3D3'}">
+                                    </ngx-skeleton-loader>
+                                </p>
+                            </div>
+                        </div>
+                        <div class="pt-1 px-3 bg-white">
+                            <table class="table mt-2 ordertbl">
+                                <tr>
+                                    <td align="left" valign="top"> <ngx-skeleton-loader
+                                            [theme]="{ width: '140px',height:'20px', 'background-color':'#D3D3D3'}">
+                                        </ngx-skeleton-loader> </td>
+                                    <td align="right" valign="top"> <b><ngx-skeleton-loader
+                                                [theme]="{ width: '80px',height:'20px', 'background-color':'#D3D3D3'}">
+                                            </ngx-skeleton-loader> </b> </td>
+                                </tr>
+                                <tr>
+                                    <td align="left" valign="top"><ngx-skeleton-loader
+                                            [theme]="{ width: '140px',height:'20px', 'background-color':'#D3D3D3'}">
+                                        </ngx-skeleton-loader></td>
+                                    <td align="right" valign="top"> <b> <ngx-skeleton-loader
+                                                [theme]="{ width: '80px',height:'20px', 'background-color':'#D3D3D3'}">
+                                            </ngx-skeleton-loader> </b> </td>
+                                </tr>
+                            </table>
+                            <div>
+                                <ngx-skeleton-loader
+                                    [theme]="{ width: '320px',height:'40px','border-radius': '10px', 'background-color':'#D3D3D3'}">
+                                </ngx-skeleton-loader>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <div *ngIf="loaded">
+                    <div class="customer-details order-tracking-card">
+                        <!-- Order Header with Status Badge -->
+                        <div class="order-header-section">
+                            <div class="order-info-left">
+                                <div class="order_status_text" *ngIf="order_Data.store_order_sequence_id > 0">
+                                    #{{order_Data.store_order_id}}
+                                    <span class="invoice-number">
+                                        ({{'Invoice No.' | translate}}: {{order_Data.store_order_sequence_id}})
+                                    </span>
+                                </div>
+                                <div class="order_status_text"
+                                    *ngIf="order_Data.store_order_sequence_id == 0 || order_Data.store_order_sequence_id == ''">
+                                    #{{order_Data.store_order_id}}
+                                </div>
+                                <div class="order_date_detail">{{order_Data.created_at}}</div>
+                            </div>
+                            <div class="order-status-badge-wrap">
+                                <span class="order-status-badge online" *ngIf="order_Data.order_status != 2">
+                                    {{'ONLINE' | translate}}
+                                </span>
+                                <span class="order-status-badge cancelled" *ngIf="order_Data.order_status == 2">
+                                    {{'CANCELLED' | translate}}
+                                </span>
+                            </div>
+                        </div>
+
+                        <div class="order-header-divider"></div>
+
+                        <!-- Order Tracking Timeline -->
+                        <div class="order-tracking-timeline" *ngIf="order_Data.order_status != 2">
+                            <div class="tracking-step step-{{step.id}}" *ngFor="let step of trackingSteps; let i = index; let last = last"
+                                [class.completed]="isStepCompleted(step)"
+                                [class.active]="i === getCurrentStepIndex()">
+                                
+                                <div class="step-icon-wrapper">
+                                    <i [class]="step.icon"></i>
+                                </div>
+                                
+                                <div class="step-indicator">
+                                    <div class="step-dot"></div>
+                                    <div class="step-line" *ngIf="!last"></div>
+                                </div>
+                                
+                                <div class="step-label">{{step.label | translate}}</div>
+                            </div>
+                        </div>
+
+                        <!-- Cancelled Order Display -->
+                        <div class="order-cancelled-section" *ngIf="order_Data.order_status == 2">
+                            <div class="cancelled-icon">
+                                <i class="feather-x-circle"></i>
+                            </div>
+                            <div class="cancelled-text">{{'Order Cancelled' | translate}}</div>
+                        </div>
+
+                        <a *ngFor="let detail of orderdetail"
+                            class="text-primary py-2 text-decoration-none order-type-link">{{detail.order_type_name}}</a>
+                        <div class="order-tender-type">{{'Order Type' | translate}}:
+                            <span>{{order_Data.tender_profile_name}}</span>
+                        </div>
+                    </div>
+
+                    <div class="customer-details">
+                        <h6 class="detail_title"> {{'Order Details' | translate}}</h6>
+                        <div class="table-order-value"
+                            *ngIf="order_Data.table_id != 0 && (decodeData.type == 1 || decodeData.type == 2)">
+                            {{'Table' | translate}}:
+                            {{decodeData.table_name}}
+                        </div>
+                        <!-- <div class="font-weight-bold ml-auto mb-1">{{currency_symbol}} {{order_Data.grand_total |
+                            number}}</div> -->
+
+                        <ul class="list-unstyled itemlist mb-0">
+                            <li *ngFor="let item of cartItem">
+
+                                <div class="item_name">
+                                    <span class="plu_type_egg plu_type_icon" alt="" *ngIf="item.plu_type == 2">
+                                        <span></span>
+                                    </span>
+                                    <span class="plu_type_nonveg plu_type_icon" alt="" *ngIf="item.plu_type == 1">
+                                        <span></span>
+                                    </span>
+                                    <span class="plu_type_veg plu_type_icon" alt="" *ngIf="item.plu_type == 0">
+                                        <span></span>
+                                    </span>
+                                    {{dataService.getLanguageData(item.pricelookup_name,item.display_name_language2)}}
+                                    <div
+                                        *ngIf="item.order_detail_add_add_ons.length > 0 || item.order_detail_remove_add_ons.length > 0">
+                                        <div class="cart_addon_wrap">
+                                            <div *ngIf="item.order_detail_add_add_ons.length > 0">
+                                                <div class="add-item-name clearfix"
+                                                    *ngFor="let addon of item.order_detail_add_add_ons">
+                                                    <div class="addon_item_name"> + {{addon.addons_name}}
+                                                    </div>
+                                                    <div class="add-item-price">{{addon.addons_price}}</div>
+                                                </div>
+                                            </div>
+                                            <div *ngIf="item.order_detail_remove_add_ons">
+                                                <div class="remove-item-name"
+                                                    *ngFor="let remove of item.order_detail_remove_add_ons">
+                                                    <div class="remove-item-price">- {{remove.addons_name}}
+                                                    </div>
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+
+
+
+                                </div>
+                                <div class="row form-row">
+                                    <div class="col col-7">
+                                        <div class="item_qty"> <span class="qty">
+                                                {{item.pricelookup_qty}}</span> &nbsp; x &nbsp; {{currency_symbol}}
+                                            {{item.pricelookup_item_price}}
+                                        </div>
+                                    </div>
+                                    <div class="col col-5 text-right">
+                                        <div class="item_price">{{currency_symbol}} {{item.item_total | number :
+                                            '1.2-2' }} </div>
+                                    </div>
+                                </div>
+
+
+
+                            </li>
+                        </ul>
+                        <div class="Additional_info" *ngIf="order_Data.staff_note != ''">
+                            <div class="d-flex align-items-center ">
+                                <h6 class="font-weight-bold m-0">{{'Additional Informaion' | translate}}
+                                </h6>
+                            </div>
+                            <ul class="list-unstyled itemlist mb-0">
+                                <li>
+                                    <div class="item_name">{{order_Data.staff_note}}</div>
+
+                                </li>
+                            </ul>
+                        </div>
+                        <div class="ordertbl">
+                            <div class="row mb-2">
+                                <div class="col col-6"> {{'Items total' | translate}} </div>
+                                <div class="col col-6 text-right"> <span>{{currency_symbol}}
+                                        {{order_Data.total_price}} </span> </div>
+                            </div>
+                            <div class="row mb-2">
+                                <div class="col col-6"> {{'Taxes' | translate}} </div>
+                                <div class="col col-6 text-right"> <span>
+                                        {{currency_symbol}} {{order_Data.total_tax}} </span> </div>
+                            </div>
+                            <div class="row mb-2" *ngIf="order_Data.delivery_charge > 0 && decodeData.type == 0">
+                                <div class="col col-6"> {{'Delivery Fees' | translate}} </div>
+                                <div class="col col-6 text-right"> <span>
+                                        {{currency_symbol}} {{order_Data.delivery_charge}}</span> </div>
+                            </div>
+                        </div>
+                        <div class="total_amount d-flex justify-content-between">
+                            <h6>
+                                {{'Order Amount' | translate}}
+                            </h6>
+                            <h6 class="ml-auto">{{currency_symbol}}
+                                {{order_Data.grand_total | number : '1.2-2'}}</h6>
+                        </div>
+                        <div *ngIf="decodeData.table_id != 0 && storeDetailData.is_running_order == 1 && order_Data.order_status == 6"
+                            class="text-center btn btn-block btn-success" (click)="addItem()"
+                            [style.background-color]="pos_header_message_color != '' ? pos_header_message_color : '#49ab43'">
+                            + {{'Add Item' | translate}}
+                        </div>
+                    </div>
+
+
+
+                </div>
+
+            </div>
+        </div>
+
+        <!-- Customer Details -->
+        <div class="row" *ngIf="!loaded">
+            <div class="col col-12">
+                <div class="customer-details">
+                    <ngx-skeleton-loader
+                        [theme]="{ width: '150px', height: '25px', 'background-color': '#D3D3D3' }"></ngx-skeleton-loader>
+                    <ngx-skeleton-loader
+                        [theme]="{ width: '150px', height: '25px', 'background-color': '#D3D3D3' }"></ngx-skeleton-loader>
+                    <ngx-skeleton-loader
+                        [theme]="{ width: '310px', height: '20px', 'background-color': '#D3D3D3' }"></ngx-skeleton-loader>
+                    <ngx-skeleton-loader
+                        [theme]="{ width: '310px', height: '20px', 'background-color': '#D3D3D3' }"></ngx-skeleton-loader>
+                    <ngx-skeleton-loader
+                        [theme]="{ width: '310px', height: '20px', 'background-color': '#D3D3D3' }"></ngx-skeleton-loader>
+                </div>
+            </div>
+        </div>
+        <div class="row" *ngIf="loaded">
+            <div class="col col-12">
+                <div class="customer-details">
+                    <h6 class="detail_title"> <span>{{'Customer Details' | translate}}</span> </h6>
+                    <ul>
+                        <li><i class="feather-user mr-2"></i> <span>{{customerDetail?.name}}</span></li>
+                        <li><i class="feather-phone mr-2"></i> <span>{{customerDetail?.phone}}</span></li>
+                        <li *ngIf="customerAddress?.society_name"><i class="feather-map-pin mr-2"></i> <span>{{customerAddress?.house_no}}
+                                {{customerAddress?.society_name}}
+                                {{customerAddress?.city}}
+                                {{customerAddress?.state}} {{customerAddress?.pincode}}
+                            </span></li>
+                        <li><i class="feather-box mr-2"></i>
+                            <span *ngIf="order_Data.delivery_type == 0">{{'In-Store' | translate}}
+                                ({{restaurantDetail?.name}})</span>
+                            <span *ngIf="order_Data.delivery_type == 1">{{'Pickup' | translate}}
+                                ({{restaurantDetail?.name}})</span>
+                            <span *ngIf="order_Data.delivery_type == 2">{{'Delivery' | translate}}
+                                ({{restaurantDetail?.name}})</span>
+                        </li>
+                    </ul>
+
+                </div>
+            </div>
+        </div>
+
+        <!-- Rider Details -->
+        <div class="row" *ngIf="!loaded">
+            <div class="col col-12">
+                <div class="customer-details">
+                    <ngx-skeleton-loader
+                        [theme]="{ width: '150px', height: '25px', 'background-color': '#D3D3D3' }"></ngx-skeleton-loader>
+                    <ngx-skeleton-loader
+                        [theme]="{ width: '310px', height: '20px', 'background-color': '#D3D3D3' }"></ngx-skeleton-loader>
+                    <ngx-skeleton-loader
+                        [theme]="{ width: '310px', height: '20px', 'background-color': '#D3D3D3' }"></ngx-skeleton-loader>
+                </div>
+            </div>
+        </div>
+        <div class="row" *ngIf="loaded && order_Data.delivery_type == '2' && riderDetail != null">
+            <div class="col col-12">
+                <div class="customer-details">
+                    <h6 class="detail_title"> {{'Rider Details' | translate}}</h6>
+                    <ul>
+                        <li><i class="feather-user mr-2"></i> <span>{{riderDetail?.name}}</span></li>
+                        <li><i class="feather-phone mr-2"></i> <span>{{riderDetail?.phone}}</span></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        <div class="row" *ngIf="loaded && decodeData.type == 2">
+            <div class="col col-12">
+                <div class="customer-details">
+                    <h6 class="detail_title"> {{'Contact Information' | translate}}</h6>
+                    <ul>
+                        <li><img src="assets/img/store2.png" style="width: 16px;height: auto; margin-right: 10px;"
+                                alt="store"> <span>{{restaurantDetail?.name}}</span></li>
+                        <li><a href="tel:{{restaurantDetail?.phone}}"><i class="feather-phone mr-2"></i>
+                                <span>{{restaurantDetail?.phone}}</span></a></li>
+                        <li><i class="feather-map-pin mr-2"></i> <span> {{restaurantDetail?.address}}</span></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+        <div class="row" *ngIf="storeDetailData?.country_short_name == 'SAU'">
+            <div class="col col-12">
+                <div class="customer-details" style="text-align: center;">
+                    <ul>
+                        <li><img [src]="qrCodeImage" alt="store"></li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<app-footer></app-footer>

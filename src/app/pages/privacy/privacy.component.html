@@ -1,0 +1,141 @@
+<app-header></app-header>
+
+<!-- <div class="d-none" *ngIf="!loaded">
+    <div class="border-bottom p-3 d-flex align-items-center">
+        <ngx-skeleton-loader
+            [theme]="{ width: '350px', height: '50px', 'background-color': '#D3D3D3' }"></ngx-skeleton-loader>
+    </div>
+</div> -->
+
+<div class="section-heading" [style.background-color]="pos_header_message_color != '' ? pos_header_message_color : '#49ab43'">
+    <div class="container">
+    <h1>
+        {{'Privacy Policy' | translate}}
+    </h1>
+    </div>
+</div>
+
+<nav class="header-mobile navbar bg-dark" [style.background-color]="pos_header_message_color != '' ? pos_header_message_color : '#49ab43'">
+    <div class="page-title">
+        <a class="arrow-back" routerLink="/profile">
+            <i class="feather-arrow-left"></i>
+        </a>
+        {{'Privacy Policy' | translate}}
+    </div>
+</nav>
+
+
+<section class="section-content">
+<div class="container">
+    <div class="row">
+        <div class="col-sm-12" *ngIf="!loaded">
+            <div id="intro" *ngFor="let item of [0,1,2]">
+                <ngx-skeleton-loader
+                    [theme]="{ width: '120px', height: '25px', 'background-color': '#D3D3D3' }"></ngx-skeleton-loader>
+                <ngx-skeleton-loader
+                    [theme]="{ width: '310px', height: '20px', 'background-color': '#D3D3D3' }"></ngx-skeleton-loader>
+                <ngx-skeleton-loader
+                    [theme]="{ width: '310px', height: '20px', 'background-color': '#D3D3D3' }"></ngx-skeleton-loader>
+                <ngx-skeleton-loader
+                    [theme]="{ width: '310px', height: '20px', 'background-color': '#D3D3D3' }"></ngx-skeleton-loader>
+                <ngx-skeleton-loader
+                    [theme]="{ width: '310px', height: '20px', 'background-color': '#D3D3D3' }"></ngx-skeleton-loader>
+                <ngx-skeleton-loader
+                    [theme]="{ width: '310px', height: '20px', 'background-color': '#D3D3D3' }"></ngx-skeleton-loader>
+            </div>
+        </div>
+        <div class="col-sm-12" *ngIf="loaded">
+            <div id="intro" class="mb-4">
+                <div class="mb-3">
+                    <h2>Introduction</h2>
+                </div>
+                <p> Any use of this website or its contents, including copying or storing it or them in whole
+                    or part, other than for your own personal, non-commercial use is prohibited without the
+                    explicit permission of Limerr Technologies Pvt Ltd. All information displayed,
+                    transmitted or carried on Limerr Technologies Pvt Ltd is protected by copyright and
+                    other intellectual property laws. All rights, including copyright, in this website are
+                    owned by or licensed to Limerr Technologies Pvt Ltd. This site is designed, updated and
+                    maintained independently by Limerr Technologies Pvt Ltd. The content is owned by Limerr
+                    Technologies Pvt Ltd. You may not modify, publish, transmit, transfer, sell, reproduce,
+                    create derivative work from, distribute, repost, perform, display or in any way
+                    commercially exploit any of the content available in the website.
+                </p>
+                <p>The Service Provider will use the customer information as shared by the merchant to
+                    update and inform the customer through sms, whatsapp and/or email regarding the delivery
+                    status of the product and obtain feedback from the customer regarding the said service
+                    to improve customer experience with the service provider.</p>
+                <p>The said information will be used for the purpose of updating the customer with the
+                    delivery status of the product and improving our service for the customer and for other
+                    various purposes.</p>
+            </div>
+            <div id="services" class="mb-4">
+                <div class="mb-3">
+                    <h3>1. Ownership of rights
+                    </h3>
+                </div>
+                <p>Any use of this website or its contents, including copying or storing it or them in whole
+                    or part, other than for your own personal, non-commercial use is prohibited without the
+                    explicit permission of Limerr Technologies Pvt Ltd. All information displayed,
+                    transmitted or carried on Limerr Technologies Pvt Ltd is protected by copyright and
+                    other intellectual property laws. All rights, including copyright, in this website are
+                    owned by or licensed to Limerr Technologies Pvt Ltd. This site is designed, updated and
+                    maintained independently by Limerr Technologies Pvt Ltd.
+                </p>
+                <p>The content is owned by Limerr Technologies Pvt Ltd. You may not modify, publish,
+                    transmit, transfer, sell, reproduce, create derivative work from, distribute, repost,
+                    perform, display or in any way commercially exploit any of the content available in the
+                    website.</p>
+            </div>
+            <div id="privacy" class="mb-4">
+                <div class="mb-3">
+                    <h3>2. Disclaimer</h3>
+                </div>
+                <p>Information, services, names, pictures, advertisements, images and contents are provided
+                    “as is” on this web site. Limerr Technologies Pvt Ltd Private Limited expressly
+                    disclaims all and any kind of warranties, whether express or implied, including, but not
+                    limited to, implied warranties of merchantability and fitness for a particular purpose.
+                    Parties using the information provided on this web site may do so after satisfying
+                    themselves that the same suits their individual requirements.
+                </p>
+                <p>Limerr Technologies Pvt Ltd uses information voluntarily provided by users to optimize
+                    their experience on our web site, whether to provide personalized elements on the site,
+                    or to prepare a better future content base in the interests of our users. However, the
+                    information contained on this web site is not intended to be, and should not be treated
+                    as legal or professional advice. “Limerr Technologies Pvt Ltd” is a registered
+                    trademark. All other trademarks, company names or logos, and product names referred to
+                    in this web site remain the property of their respective owners.</p>
+                <p>In no event shall Limerr Technologies Pvt Ltd be responsible to any person or entity for
+                    any loss or damage, whether direct, indirect, incidental, consequential or otherwise,
+                    arising out of access or use or dissemination of information contained on this web site,
+                    including, but not limited to, loss of profits, data, or damage to the user’s computer
+                    systems. The information, contents, names, images, etc. may be changed, updated,
+                    modified and/or improved from time to time without any notice.
+                </p>
+                <p>Limerr Technologies Pvt Ltd shall make all reasonable attempts to eliminate and exclude
+                    viruses from this web site. However, Limerr Technologies Pvt Ltd does not ensure or
+                    accept any liability in respect thereof. Parties using this web site may take suitable
+                    precautions before downloading information.</p>
+                <p>This Disclaimer Clause and any claims arising out of the use of the information from this
+                    web site shall be governed by the laws of India and only the Courts in Vadodara, and no
+                    other Courts, shall have jurisdiction over the same. By accessing this web site, the
+                    user accepts this.</p>
+            </div>
+            <div id="yourContent" class="active">
+                <div class="mb-3">
+                    <h3>3. Communication</h3>
+                </div>
+                <p>When you visit the Website, Application or send emails to us, you are communicating with
+                    us electronically. You consent to receive communications from us electronically. We will
+                    communicate with you by email or by posting notices on the Website. You agree that all
+                    agreements, notices, disclosures and other communications that we provide to you
+                    electronically satisfy any legal requirement that such communications be in writing.
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+</section>
+
+<app-footer></app-footer>

@@ -1,0 +1,156 @@
+<app-header></app-header>
+
+<nav class="navbar bg-dark" [style.background-color]="pos_header_message_color != '' ? pos_header_message_color : '#49ab43'">
+    <div class="page-title">
+        <a class="arrow-back" routerLink="/profile">
+            <i class="feather-arrow-left"></i>
+        </a>
+        {{'My Account' | translate}}
+    </div>
+</nav>
+
+<section class="section-content">
+<div class="container">
+    <div class="row">
+        <div class="col-sm-4">
+            <div class="profile-navigation mob_hide">
+                <a routerLink="/my-account" class="d-flex w-100 align-items-center">
+                    <span [style.background-color]="pos_header_message_color != '' ? pos_header_message_color : '#49ab43'"><i class="feather-user"></i></span>
+                    {{'My Account' | translate}}
+                    <div class="ml-auto">
+                        <i class="feather-chevron-right"></i>
+                    </div>
+                </a>
+                <a routerLink="/terms" class="d-flex w-100 align-items-center">
+                    <span [style.background-color]="pos_header_message_color != '' ? pos_header_message_color : '#49ab43'"><i class="feather-info"></i></span>
+                    {{'Term of use' | translate}}
+                    <div class="ml-auto">
+                        <i class="feather-chevron-right"></i>
+                    </div>                        
+                </a>
+                <a routerLink="/privacy" class="d-flex w-100 align-items-center">
+                    <span [style.background-color]="pos_header_message_color != '' ? pos_header_message_color : '#49ab43'"><i class="feather-file-text"></i></span>
+                    {{'Privacy policy' | translate}}
+                    <div class="ml-auto">
+                        <i class="feather-chevron-right"></i>
+                    </div>                       
+                </a>
+                <a routerLink="/language" class="d-flex w-100 align-items-center">
+                    <span [style.background-color]="pos_header_message_color != '' ? pos_header_message_color : '#49ab43'"><i class="feather-globe"></i></span>
+                    {{'Language' | translate}}
+                    <div class="ml-auto">
+                        <i class="feather-chevron-right"></i>
+                    </div>                            
+                </a>
+                <a  data-target="#logoutModal" data-toggle="modal" class="d-flex w-100 align-items-center">
+                    <span [style.background-color]="pos_header_message_color != '' ? pos_header_message_color : '#49ab43'"><i class="feather-log-out"></i></span>
+                    {{'Logout' | translate}}
+                    <div class="ml-auto">
+                        <i class="feather-chevron-right"></i>
+                    </div>                          
+                </a>
+            </div> 
+        </div>
+        <div class="col-sm-8">
+            <div class="form-box" *ngIf="!loaded">                
+                    <div id="intro">
+
+                        <div class="form-group">
+                            <label for="exampleInputName1">
+                                <ngx-skeleton-loader
+                                    [theme]="{ width: '120px',height:'20px' ,'background-color':'#D3D3D3'}">
+                                </ngx-skeleton-loader>
+                            </label>
+                            <div>
+                                <ngx-skeleton-loader
+                                    [theme]="{ width: '300px',height:'25px' ,'background-color':'#D3D3D3'}">
+                                </ngx-skeleton-loader>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="exampleInputName1">
+                                <ngx-skeleton-loader
+                                    [theme]="{ width: '120px',height:'20px' ,'background-color':'#D3D3D3'}">
+                                </ngx-skeleton-loader>
+                            </label>
+                            <div>
+                                <ngx-skeleton-loader
+                                    [theme]="{ width: '300px',height:'25px' ,'background-color':'#D3D3D3'}">
+                                </ngx-skeleton-loader>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="exampleInputName1">
+                                <ngx-skeleton-loader
+                                    [theme]="{ width: '120px',height:'20px' ,'background-color':'#D3D3D3'}">
+                                </ngx-skeleton-loader>
+                            </label>
+                            <div>
+                                <ngx-skeleton-loader
+                                    [theme]="{ width: '300px',height:'25px' ,'background-color':'#D3D3D3'}">
+                                </ngx-skeleton-loader>
+                            </div>
+                        </div>
+                        <div class="form-group">
+                            <label for="exampleInputName1">
+                                <ngx-skeleton-loader
+                                    [theme]="{ width: '120px',height:'20px' ,'background-color':'#D3D3D3'}">
+                                </ngx-skeleton-loader>
+                            </label>
+                            <div>
+                                <ngx-skeleton-loader
+                                    [theme]="{ width: '300px',height:'25px' ,'background-color':'#D3D3D3'}">
+                                </ngx-skeleton-loader>
+                            </div>
+                        </div>
+                        <div>
+                            <ngx-skeleton-loader
+                                [theme]="{ width: '300px',height:'40px', 'border-radius': '10px', 'background-color':'#D3D3D3'}">
+                            </ngx-skeleton-loader>
+                        </div>
+                    </div>                
+            </div>
+            <div class="form-box" *ngIf="loaded">
+                <div id="intro">
+                    <form action="my_account.html" #loginpage="ngForm">
+                        <div class="form-group">
+                            <label for="exampleInputNameFirst">{{'First Name' | translate}} *</label>
+                            <input type="text" class="form-control" id="exampleInputNameFirst" required
+                                [(ngModel)]="profileData.name" name="name" #name="ngModel">
+                        </div>
+
+                        <div class="form-group">
+                            <label for="exampleInputName1">{{'Last Name' | translate}} *</label>
+                            <input type="text" class="form-control" id="exampleInputName1" required
+                                [(ngModel)]="profileData.lname" name="lname" #lname="ngModel">
+                        </div>
+                        <div class="form-group">
+                            <label for="exampleInputNumber2">{{'Mobile Number' | translate}} *</label>
+                            <input type="number" class="form-control" id="exampleInputNumber2" [readOnly]="true"
+                                pattern="[0-9]{8,12}" required [(ngModel)]="profileData.phone" name="phone"
+                                #phone="ngModel">
+                        </div>
+                        <div class="form-group">
+                            <label for="exampleInputEmail1">{{'Email' | translate}} *</label>
+                            <input type="email" class="form-control" id="exampleInputEmail1"
+                                pattern="^\w+([\.-]?\w+)*@\w+([\.-]?\w+)*(\.\w{2,3})+$" required
+                                [(ngModel)]="profileData.email" name="email" #email="ngModel">
+                        </div>
+                        <div class="text-center">
+                            <button type="submit" class="btn btn-primary btn-block"
+                                (click)="updateProfile()" [disabled]="loginpage.invalid"
+                                [style.background-color]="pos_header_message_color != '' ? pos_header_message_color : '#49ab43'">
+                                {{'Save Changes' | translate}}</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+
+</section>
+
+<app-footer></app-footer>

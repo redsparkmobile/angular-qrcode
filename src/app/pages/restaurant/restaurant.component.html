@@ -1,0 +1,742 @@
+<!-- (decodeData.app_urls | json) != '{}' && decodeData.type == 2 && mobileHeader != '1' && loadingdata -->
+<ngx-spinner bdColor="" size="default" color="#000000" type="ball-spin" [fullScreen]="true">
+</ngx-spinner>
+<div class="alert alert-stripe"
+    *ngIf="decodeData?.app_urls?.android != '' && decodeData?.type == 2 && mobileHeader != '1' && loadingdata">
+    <div class="container">
+
+        <button type="button" class="button-close" data-dismiss="alert" (click)="closeApp()"><i
+                class="feather-x"></i></button>
+        <div class="app-logo"><img [src]="business_logo" onerror="this.src='assets/img/reviewer1.png'" class="img-fluid"
+                alt="" /></div>
+        <div class="app-info">
+            <span>{{'Use app for best experience!' | translate}}</span>
+            {{'Available for Android & iOS' | translate}}
+        </div>
+        <button type="button" class="button-app" (click)="openApp()">{{'Use App' | translate}}</button>
+    </div>
+</div>
+
+<app-header></app-header>
+
+
+<nav class="header-mobile navbar"
+    [style.background-color]="storeDetailData?.background_color != '' ? storeDetailData?.background_color : '#49ab43'">
+    <div class="item" *ngIf="!loaded">
+        <ngx-skeleton-loader appearance="circle"
+            [theme]="{ width: '40px', height: '40px', 'background-color':'#D3D3D3' }"> </ngx-skeleton-loader>
+    </div>
+    <div class="storelogo" *ngIf="loaded">
+        <img [src]="storeDetailData?.logo" (error)="updateUrl($event)" class="img-fluid">
+    </div>
+    <div class="storename" *ngIf="!loaded">
+        <ngx-skeleton-loader [theme]="{  width: '100px', height: '25px', 'background-color':'#D3D3D3' }">
+        </ngx-skeleton-loader>
+    </div>
+    <div class="storename" *ngIf="loaded && decodeData?.store_list_layout != 1">
+        {{storeDetailData?.name}}
+        <span class="store-close" *ngIf="homeData.is_store_closed == 1">{{'Store is closed now' | translate}}</span>
+    </div>
+    <div class="dropdown-location ml-auto" *ngIf="loaded && decodeData?.type == 2 && decodeData.store_list_layout == 1">
+        <ng-select type="text" [(ngModel)]="selectedStore" [searchable]="false" [items]="storeData" bindLabel="name"
+            bindValue="id" placeholder="{{'Select Brand' | translate}}" [clearable]="false"
+            (change)="onSelectChange($event)">
+        </ng-select>
+    </div>
+    <a *ngIf="loaded" class="float-right rest-info" data-toggle="modal" data-target="#infoModal">
+        <i _ngcontent-dkt-c103="" class="feather-info"></i>
+    </a>
+
+    <div class="btn-store" *ngIf="!loaded && decodeData?.type == 2">
+        <ngx-skeleton-loader [theme]="{  width: '100px', height: '20px', 'background-color':'#D3D3D3' }">
+        </ngx-skeleton-loader>
+    </div>
+
+    <button class="change-store" (click)="changeStore()"
+        *ngIf="loaded && decodeData?.type == 2 && decodeData.store_list_layout != 1">
+        <!-- <img class="img-fluid" src="assets/img/store.png" alt="store"> -->
+        {{'Change Store' | translate}}
+    </button>
+
+</nav>
+
+<!-- Section Main Slider Start -->
+<section class="section-slider">
+    <div *ngIf="!loaded && language != 'arabic'">
+        <ngx-slick-carousel class="carousel" #slickModal="slick-carousel" [config]="sliderBannerEn">
+            <div ngxSlickItem *ngFor="let item of [0, 1, 2]">
+                <div class="banner-box">
+                    <ngx-skeleton-loader [theme]="{ width: '100%', height :'200px', 'background-color':'#D3D3D3'}">
+                    </ngx-skeleton-loader>
+                </div>
+            </div>
+        </ngx-slick-carousel>
+    </div>
+    <div *ngIf="!loaded && language == 'arabic'">
+        <ngx-slick-carousel class="carousel" #slickModal="slick-carousel" [config]="sliderBannerAr">
+            <div ngxSlickItem *ngFor="let item of [0, 1, 2]">
+                <div class="banner-box">
+                    <ngx-skeleton-loader [theme]="{ width: '100%', height :'200px', 'background-color':'#D3D3D3'}">
+                    </ngx-skeleton-loader>
+                </div>
+            </div>
+        </ngx-slick-carousel>
+    </div>
+
+    <div *ngIf="loaded">
+        <ng-container *ngIf="bannerList && bannerList.length > 0">
+            <ngx-slick-carousel class="carousel" #slickModal="slick-carousel" [config]="sliderBannerEn"
+                *ngIf="language != 'arabic'">
+                <div ngxSlickItem *ngFor="let slide of bannerList">
+                    <div class="banner-box" style="background-image: url('{{ slide?.banner_image }}');">
+                    </div>
+                </div>
+            </ngx-slick-carousel>
+            <ngx-slick-carousel class="carousel" #slickModal="slick-carousel" [config]="sliderBannerAr"
+                *ngIf="language == 'arabic'">
+                <div ngxSlickItem *ngFor="let slide of bannerList">
+                    <div class="banner-box" style="background-image: url('{{ slide?.banner_image }}');">
+                    </div>
+                </div>
+            </ngx-slick-carousel>
+            <div class="slider-content">
+                <h2>{{'Order Food Online For Take Away or Delivery' | translate}}</h2>
+                <div class="search_input">
+                    <input placeholder="{{'Search items' | translate}}" readonly class="form-control" data-toggle="modal"
+                        data-target="#searchModal" (click)="openSearchModal()" />
+                    <i class="feather-search"></i>
+                </div>
+            </div>
+        </ng-container>
+
+        <ng-container *ngIf="!bannerList || bannerList.length == 0">
+            <div class="no-banner-search-container">
+                <div class="search_input">
+                    <input placeholder="{{'Search items' | translate}}" readonly class="form-control" data-toggle="modal"
+                        data-target="#searchModal" (click)="openSearchModal()" />
+                    <i class="feather-search"></i>
+                </div>
+            </div>
+        </ng-container>
+    </div>
+</section>
+<!-- Section Main Slider End -->
+
+
+<section class="section-popular">
+    <div class="container">
+        <div class="row" *ngIf="storeDetailData?.average_delivery_time_status == 1 && loaded">
+            <div class="col-12">
+                <div class="delivery-timeline">
+                    <i class="feather-clock"></i> {{'Delivery in' | translate}}
+                    <span>{{storeDetailData?.average_delivery_time}}
+                        {{time_type}}</span>
+                </div>
+            </div>
+        </div>
+        <div class="row" *ngIf="!loaded">
+            <div class="col-6">
+                <p class="font-weight-bold  m-0">
+                    <ngx-skeleton-loader [theme]="{ width: '150px', height: '20px', 'background-color':'#D3D3D3'}">
+                    </ngx-skeleton-loader>
+                </p>
+            </div>
+            <div class="col-6">
+                <p class="font-weight-bold  m-0" style="text-align: right;">
+                    <ngx-skeleton-loader [theme]="{ width: '80px', height: '20px', 'background-color':'#D3D3D3'}">
+                    </ngx-skeleton-loader>
+                </p>
+            </div>
+        </div>
+        <div class="heading">
+            <div class="row align-items-center" *ngIf="loaded">
+                <div class="col-6">
+                    <h2 *ngIf="tempFeaturedList.length !=0">{{'Most Popular' | translate}}</h2>
+                </div>
+                <div class="col-6">
+                    <div *ngIf="decodeData?.type != 0 && decodeData?.table_id != 0" class="table_number text-white"
+                        [style.background-color]="storeDetailData?.background_color != '' ? storeDetailData?.background_color : '#49ab43'">
+                        {{'Table'
+                        | translate}} :
+                        {{decodeData?.table_name}} </div>
+                </div>
+            </div>
+        </div>
+        <div class="slider-popular" *ngIf="!loaded">
+            <ngx-slick-carousel class="carousel" #slickModal="slick-carousel" [config]="sliderPopularEn"
+                *ngIf="language != 'arabic'">
+                <div ngxSlickItem *ngFor="let item of [0, 1, 2, 3, 4, 5]">
+                    <div class="trending-box">
+                        <ngx-skeleton-loader [theme]="{ width: '150px', height :'250px', 'background-color':'#D3D3D3'}">
+                        </ngx-skeleton-loader>
+                    </div>
+                </div>
+            </ngx-slick-carousel>
+            <ngx-slick-carousel class="carousel" #slickModal="slick-carousel" [config]="sliderPopularAr"
+                *ngIf="language == 'arabic'">
+                <div ngxSlickItem *ngFor="let item of [0, 1, 2, 3, 4, 5]">
+                    <div class="trending-box">
+                        <ngx-skeleton-loader [theme]="{ width: '150px', height :'250px', 'background-color':'#D3D3D3'}">
+                        </ngx-skeleton-loader>
+                    </div>
+                </div>
+            </ngx-slick-carousel>
+        </div>
+        <div *ngIf="tempFeaturedList.length !=0">
+            <div class="slider-popular" *ngIf="loaded">
+                <ngx-slick-carousel class="carousel" #slickModal="slick-carousel" [config]="sliderPopularEn"
+                    *ngIf="language != 'arabic'">
+                    <div ngxSlickItem *ngFor="let slide of tempFeaturedList">
+                        <div data-toggle="modal" data-target="#myModal" (click)="openaddOnModal(slide)"
+                            [disabled]="slide.mobile_status == 0" [class.cat-disabled]="slide.mobile_status == 0">
+                            <div class="trending-box">
+                                <img [src]="slide?.background_image" class="img-fluid" (error)="updateUrl($event)"
+                                    alt="">
+                                <div class="trending-price"> {{currency_symbol}}
+                                    {{getItemPrice(slide)}}</div>
+                                <div class="quantity_count" *ngIf="slide.cart_qty > 0">
+                                    {{slide.cart_qty}}
+                                </div>
+
+                                <!-- <div class="cat_img_background_banner-category"
+                                    style="background-image: url('{{ slide?.background_image }}');"></div> -->
+
+                                <div class="trending-title">
+                                    <span>{{dataPassService.getLanguageData(slide.name,slide.name_language_2)}}</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </ngx-slick-carousel>
+
+                <ngx-slick-carousel class="carousel" #slickModal="slick-carousel" [config]="sliderPopularAr"
+                    *ngIf="language == 'arabic'">
+                    <div ngxSlickItem *ngFor="let slide of tempFeaturedList">
+                        <div data-toggle="modal" data-target="#myModal" (click)="openaddOnModal(slide)"
+                            [disabled]="slide.mobile_status == 0" [class.cat-disabled]="slide.mobile_status == 0">
+                            <div class="trending-box">
+                                <img [src]="slide?.background_image" (error)="updateUrl($event)" class="img-fluid"
+                                    alt="">
+                                <div class="trending-price"> {{currency_symbol}}
+                                    {{getItemPrice(slide)}}</div>
+                                <div class="quantity_count" *ngIf="slide.cart_qty > 0">
+                                    {{slide.cart_qty}}
+                                </div>
+
+                                <!-- <div class="cat_img_background_banner-category"
+                                style="background-image: url('{{ slide?.background_image }}');"></div> -->
+
+                                <div class="trending-title">
+                                    <span>{{dataPassService.getLanguageData(slide.name,slide.name_language_2)}}</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </ngx-slick-carousel>
+
+            </div>
+        </div>
+    </div>
+</section>
+<section class="section-categories">
+    <div class="container">
+        <div class="row">
+            <div class="col-sm-12">
+                <div class="food-categories-items" *ngIf="!loaded">
+                    <ngx-slick-carousel class="carousel" #slickModal="slick-carousel" [config]="sliderCategoriesEn">
+                        <div ngxSlickItem *ngFor="let item of [0, 1, 2, 3, 4, 5]" class="osahan-slider-item">
+                            <div class="catbox">
+                                <div class="catbox-img">
+                                    <ngx-skeleton-loader
+                                        [theme]="{ width: '100%', height :'40px', 'background-color':'#D3D3D3'}">
+                                    </ngx-skeleton-loader>
+                                </div>
+                                <div class="catbox-title">
+                                    <ngx-skeleton-loader
+                                        [theme]="{ width: '100%', height :'25px', 'background-color':'#D3D3D3'}">
+                                    </ngx-skeleton-loader>
+                                </div>
+                            </div>
+                        </div>
+                    </ngx-slick-carousel>
+
+                </div>
+                <div class="food-categories-items" *ngIf="loaded">
+                    <ngx-slick-carousel class="carousel" #slickModal="slick-carousel" [config]="sliderCategoriesEn"
+                        *ngIf="language != 'arabic'">
+                        <div ngxSlickItem *ngFor="let cate of pluMenuItems">
+                            <a (click)="passData(cate)" class="catbox" [ngClass]="{'active': selectedItem == cate}"
+                                [style.border-color]="selectedItem == cate?(storeDetailData?.background_color != '' ? storeDetailData?.background_color : ''):('')">
+
+                                <div class="catbox-img">
+                                    <img [src]="cate?.background_image" (error)="updateUrl($event)" class="img-fluid">
+                                </div>
+
+                                <!-- <div class="cat_img">
+                                    <div class="cat_img_background img-fluid mx-auto d-block"
+                                        [style.background-image]="getBackgroundImage(cate.background_image)"></div>
+                                </div> -->
+                                <div class="catbox-title">
+                                    {{dataPassService.getLanguageData(cate.name,cate.name_language_2)}}</div>
+                            </a>
+                        </div>
+                    </ngx-slick-carousel>
+                    <ngx-slick-carousel class="carousel" #slickModal="slick-carousel" [config]="sliderCategoriesAr"
+                        *ngIf="language == 'arabic'">
+                        <div ngxSlickItem *ngFor="let cate of pluMenuItems">
+                            <a (click)="passData(cate)" class="catbox" [ngClass]="{'active': selectedItem == cate}"
+                                [style.border-color]="selectedItem == cate?(storeDetailData?.background_color != '' ? storeDetailData?.background_color : '#eeeeee'):('#eeeeee')">
+
+                                <div class="catbox-img">
+                                    <img [src]="cate?.background_image" (error)="updateUrl($event)" class="img-fluid">
+                                </div>
+
+                                <!-- <div class="cat_img">
+                                <div class="cat_img_background img-fluid mx-auto d-block"
+                                    [style.background-image]="getBackgroundImage(cate.background_image)"></div>
+                            </div> -->
+                                <div class="catbox-title">
+                                    {{dataPassService.getLanguageData(cate.name,cate.name_language_2)}}</div>
+                            </a>
+                        </div>
+                    </ngx-slick-carousel>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</section>
+<section class="section-menu-items-list">
+    <div class="container">
+        <div class="row">
+            <div class="col-lg-8">
+                <div class="menu-items-list" *ngIf="!loaded">
+
+                    <div class="media-box" *ngFor="let item of [0, 1, 2, 3, 4]">
+
+
+                        <div class="media-thumb">
+                            <ngx-skeleton-loader
+                                [theme]="{ width: '70px', height:'70px', 'background-color':'#D3D3D3'}">
+                            </ngx-skeleton-loader>
+                        </div>
+
+                        <div class="media-body">
+                            <h6 class="mb-1 d-flex align-items-center">
+                                <ngx-skeleton-loader
+                                    [theme]="{ width: '60px',height:'20px', 'background-color':'#D3D3D3'}">
+                                </ngx-skeleton-loader>
+                            </h6>
+                            <div class="media-price">
+                                <ngx-skeleton-loader
+                                    [theme]="{ width: '100px',height:'20px', 'background-color':'#D3D3D3'}">
+                                </ngx-skeleton-loader>
+                            </div>
+                            <div class="media-description">
+                                <ngx-skeleton-loader
+                                    [theme]="{ width: '100px',height:'20px', 'background-color':'#D3D3D3'}">
+                                </ngx-skeleton-loader>
+                            </div>
+                        </div>
+
+                    </div>
+
+                </div>
+                <div class="menu-items-list" *ngIf="loaded">
+                    <div class="media-box" *ngFor="let product of temppluMenuData" data-toggle="modal"
+                        [disabled]="product.mobile_status == 0" data-target="#myModal"
+                        (click)="openaddOnModal(product);" [class.cat-disabled]="product.mobile_status == 0">
+
+                        <!-- [style.background-image]="getBackgroundImage(product?.background_image)" -->
+                        <div class="media-thumb"
+                            [style.border-color]="storeDetailData?.background_color != '' ? storeDetailData?.background_color : '#000000'">
+                            <img [src]="product?.background_image" (error)="updateUrl($event)" class="img-fluid">
+                            <div class="add_label_txt" *ngIf="storeDetailData?.ternder_types?.length > 0"
+                                [style.border-color]="storeDetailData?.background_color != '' ? storeDetailData?.background_color : '#000000'"
+                                [style.color]="storeDetailData?.background_color != '' ? storeDetailData?.background_color : '#000000'">
+                                {{'Add' | translate}} +</div>
+                            <div class="customize_txt"
+                                *ngIf="product?.add_groups_addons?.length > 0 || product?.remove_groups_addons?.length > 0|| product?.parent_group?.length > 0">
+                                {{'Customisable' | translate}}</div>
+
+                            <div class="filter-count" *ngIf="getQtyById(product) > 0">
+                                {{getQtyById(product)}}
+                            </div>
+                        </div>
+
+
+                        <div class="media-body">
+                            <h6>
+                                <!-- <div class="plu_type_veg plu_type_icon" alt="" *ngIf="product.plu_type == 3">
+                                    <span></span>
+                                </div> -->
+                                <div class="plu_type_egg plu_type_icon" alt="" *ngIf="product.plu_type == 2">
+                                    <span></span>
+                                </div>
+                                <div class="plu_type_nonveg plu_type_icon" alt="" *ngIf="product.plu_type == 1">
+                                    <span></span>
+                                </div>
+                                <div class="plu_type_veg plu_type_icon" alt="" *ngIf="product.plu_type == 0">
+                                    <span></span>
+                                </div>
+                                <span>{{dataPassService.getLanguageData(product.name,product.display_name_language2)}}</span>
+                            </h6>
+
+                            <div class="media-price"
+                                *ngIf="product?.parent_group?.length == 0 || product?.parent_group == undefined">
+                                {{currency_symbol}} {{getItemPrice(product)}}</div>
+                            <div class="media-price" *ngIf="product?.parent_group?.length > 0">
+                                {{currency_symbol}} 0.00</div>
+                            <div class="media-description">{{product.description_app}}</div>
+
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-4 mob_hide">
+
+                <app-cart></app-cart>
+
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- <div class="footer_tops">
+    <div class="container">
+        <div class="row align-items-center">
+            <div class="col-6">
+                <div class="powredlogo"> <a
+                        href="https://limerrs.com/?utm_source=tableqr&utm_medium=[{{storeDetailData.name}}]"
+                        target="_blank"><img src="/assets/img/powered_logo.png" class="img-fluid"></a></div>
+            </div>
+
+            <div class="col-6">
+                <div class="copyright text-right"> &copy; {{ currentYear }} <a
+                        href="https://limerrs.com/?utm_source=tableqr&utm_medium=[{{storeDetailData.name}}]"
+                        target="_blank">Limerr</a> </div>
+            </div>
+        </div>
+    </div>
+</div> -->
+
+<div class="modal fade infoModal" id="infoModal" tabindex="-1" role="dialog" aria-labelledby="infoModalLabel"
+    aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-body">
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <i class="feather-x"></i>
+                </button>
+                <div class="single-store-details">
+                    <img [src]="storeDetailData?.logo" (error)="updateUrl($event)" class="restaurant-pic">
+
+                    <h2 class="font-weight-bold">{{storeDetailData?.name}}</h2>
+                    <p><i class="feather-map-pin"></i> {{storeDetailData?.address}}</p>
+                    <p *ngIf="storeDetailData?.phone != ''"><a href="tel:{{storeDetailData.phone}}">
+                            <i class="feather-phone"></i>
+                            {{storeDetailData?.phone}}</a></p>
+
+                </div>
+
+                <div class="footer_info">
+                    <div class="row align-items-center">
+                        <div class="col-6">
+                            <a href="https://limerrs.com/?utm_source=tableqr&utm_medium=[{{storeDetailData.name}}]
+                            " target="_blank"><img src="/assets/img/powered_logo.png" height="40px"></a>
+                        </div>
+                        <div class="col-6">
+                            <div class="copyright text-right"> &copy; {{ currentYear }} <a href="https://limerrs.com/?utm_source=tableqr&utm_medium=[{{storeDetailData.name}}]
+                            " target="_blank">Limerr</a> </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade searchModal" id="searchModal" tabindex="-1" role="dialog" aria-labelledby="searchModalLabel"
+    aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title heading_font">{{'Search Item' | translate}}</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true"><i class="feather-x"></i></span>
+                </button>
+            </div>
+
+            <div class="modal-body">
+                <div class="form-group">
+                    <input type="text" id="searchplubox" #searchplubox autocomplete="off"
+                        placeholder="{{'Search items' | translate}}" class="form-control"
+                        (keyup)="setFilteredItems($event)" name="search" autofocus />
+                </div>
+
+
+                <div class="search_product_height">
+                    <div class="media-box" *ngFor="let product of searchMenuItems" data-toggle="modal"
+                        data-target="#myModal" (click)="openaddOnModal(product)" data-dismiss="modal"
+                        [disabled]="product.mobile_status == 0" [class.cat-disabled]="product.mobile_status == 0">
+
+                        <!-- [style.background-image]="getBackgroundImage(product?.background_image)" -->
+                        <div class="media-thumb"
+                            [style.border-color]="storeDetailData?.background_color != '' ? storeDetailData?.background_color : '#000000'">
+                            <img [src]="product?.background_image" (error)="updateUrl($event)" class="img-fluid">
+                            <div class="add_label_txt" *ngIf="storeDetailData?.ternder_types?.length > 0"
+                                [style.border-color]="storeDetailData?.background_color != '' ? storeDetailData?.background_color : '#000000'"
+                                [style.color]="storeDetailData?.background_color != '' ? storeDetailData?.background_color : '#000000'">
+                                {{'Add' | translate}} +</div>
+                            <div class="customize_txt"
+                                *ngIf="product?.add_groups_addons?.length > 0 || product?.remove_groups_addons?.length > 0|| product?.parent_group?.length > 0">
+                                {{'Customisable' | translate}}</div>
+                            <div class="filter" *ngIf="product.cart_qty > 0">
+                                <span class="filter-count">{{product.cart_qty}}</span>
+                            </div>
+                        </div>
+
+
+                        <div class="media-body">
+                            <h6>
+                                <!-- <div class="plu_type_veg plu_type_icon" alt="" *ngIf="product.plu_type == 3">
+                                    <span></span>
+                                </div> -->
+                                <div class="plu_type_egg plu_type_icon" alt="" *ngIf="product.plu_type == 2">
+                                    <span></span>
+                                </div>
+                                <div class="plu_type_nonveg plu_type_icon" alt="" *ngIf="product.plu_type == 1">
+                                    <span></span>
+                                </div>
+                                <div class="plu_type_veg plu_type_icon" alt="" *ngIf="product.plu_type == 0">
+                                    <span></span>
+                                </div>
+                                <span>{{dataPassService.getLanguageData(product.name,product.display_name_language2)}}</span>
+                            </h6>
+                            <div class="media-price"
+                                *ngIf="product?.parent_group?.length == 0 || product?.parent_group == undefined">
+                                {{currency_symbol}} {{getItemPrice(product)}}</div>
+                            <div class="media-price" *ngIf="product?.parent_group?.length > 0">
+                                {{currency_symbol}} 0.00</div>
+                            <div class="media-description">{{product.description_app}}</div>
+                        </div>
+
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade modal-cart" id="myModal" tabindex="-1" role="dialog" aria-labelledby="addonModalLabel"
+    aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+
+            <div class="modal-body">
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close" (click)="closeAddOnModal()">
+                    <i class="feather-x"></i>
+                </button>
+                <div class="single-item-box">
+                    <div class="single-item-thumb"
+                        [style.border-color]="storeDetailData?.background_color != '' ? storeDetailData?.background_color : '#000000'">
+                        <img [src]="selectedProduct?.background_image" (error)="updateUrl($event)" class="img-fluid">
+                        <!-- <div class="filter" *ngIf="selectedProduct?.cart_qty > 0">
+                            <span class="filter-count">{{selectedProduct?.cart_qty}}</span>
+                        </div> -->
+                    </div>
+                    <div class="single-item-content">
+                        <h6>
+                            <!-- <div class="plu_type_veg plu_type_icon" *ngIf="selectedProduct?.plu_type == 3">
+                                <span></span>
+                            </div> -->
+                            <div class="plu_type_egg plu_type_icon" *ngIf="selectedProduct?.plu_type == 2">
+                                <span></span>
+                            </div>
+                            <div class="plu_type_nonveg plu_type_icon" *ngIf="selectedProduct?.plu_type == 1">
+                                <span></span>
+                            </div>
+                            <div class="plu_type_veg plu_type_icon" *ngIf="selectedProduct?.plu_type == 0">
+                                <span></span>
+                            </div>
+                            <span>{{dataPassService.getLanguageData(selectedProduct.name,selectedProduct.display_name_language2)}}</span>
+                        </h6>
+                        <div class="single-item-price"
+                            *ngIf="selectedProduct?.parent_group?.length == 0 || selectedProduct?.parent_group == undefined">
+                            {{currency_symbol}} {{selectedProduct?.price}}
+                        </div>
+                        <div class="single-item-price" *ngIf="selectedProduct?.parent_group?.length > 0">
+                            {{currency_symbol}} 0.00
+                        </div>
+                        <div class="single-item-description">{{selectedProduct?.description_app}}</div>
+                    </div>
+                </div>
+                <div class="item-size-attributes" *ngIf="selectedProduct?.parent_group?.length > 0">
+                    <h5>{{'Select Option' | translate}}</h5>
+                    <div class="select-item-size-box">
+                        <div class="item-size custom-radio" *ngFor="let levelone of newPluStructureData.firstlevelData"
+                            (click)="clickFirstLevel(levelone)">
+                            <input [id]="'add'+ levelone?.id" type="radio" name="radioaddon1"
+                                [checked]="(levelone?.id == selectedfirstlevelData.id) == true">
+                            <label [for]="'add'+ levelone?.id"
+                                [ngClass]="levelone?.id == selectedfirstlevelData.id ? 'selected' : ''"
+                                [ngStyle]="{'color': (levelone?.id == selectedfirstlevelData.id) ? 'black' : '', 'font-weight': (levelone?.id == selectedfirstlevelData.id) ? 'bold' : ''}">
+                                <!-- {{levelone?.is_group_detail?.group_detail?.name}} -->
+                                {{dataPassService.getLanguageData(levelone?.is_group_detail?.group_detail?.name,levelone.is_group_detail.group_detail.display_name_language2)}}
+                                <span>{{getItemPrice(levelone)}}</span>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <div
+                    *ngIf="selectedProduct?.parent_group?.length > 0 && selectedfirstlevelData?.secondLeveldata?.length > 0">
+                    <div class="select-crust-type" *ngFor="let leveltwo of selectedfirstlevelData?.secondLeveldata"
+                        [ngClass]="(leveltwo?.id == selectedsecondlevelData.id) ? 'selected' : ''">
+                        <div class="crus-type custom-radio" (click)="clickSecondLevel(leveltwo)">
+                            <input [id]="'add'+leveltwo?.id" type="radio" name="radioaddon" [value]="leveltwo?.name"
+                                [checked]="(leveltwo?.id == selectedsecondlevelData.id) == true">
+                            <label [for]="'add'+ leveltwo?.id">
+                                <h5>
+                                    <!-- {{leveltwo?.name}} -->
+                                    {{dataPassService.getLanguageData(leveltwo?.name,leveltwo?.display_name_language2)}}
+                                </h5>
+                                <div class="item-size-price">
+                                    {{leveltwo?.standard_price}}
+                                </div>
+                                <!-- <div class="item-size-price">
+                                    {{getItemPrice(leveltwo)}}
+                                </div> -->
+                            </label>
+                        </div>
+                    </div>
+
+                </div>
+                <div class="clearfix"></div>
+                <div class="single-item-details">
+
+                    <div class="addon-toolbar" id="addon-item-block">
+                        <div *ngFor="let item of addOnData; let i = index" class="card">
+                            <div class="card-header group-condition-success" data-toggle="collapse"
+                                [attr.data-target]="'#add' + item.id" (expanded)="expanded($event)"
+                                [collapse]="item.state"
+                                [ngClass]="{'group-condition-fail' : checkAddOnGroupCondition(item)}">
+                                <h5>
+                                    <!-- {{ item.name }} -->
+                                    {{dataPassService.getLanguageData(item.name,item.other_lang_name)}}
+                                </h5> <span *ngIf="item.is_minimum_select > 0">*</span>
+
+                                ({{item.description}})
+
+
+                                <i class="feather-chevron-down"></i>
+                            </div>
+                            <div [id]="'add'+ item.id" class="collapse " [ngClass]="{'show': i === 0}"
+                                data-parent="#addon-item-block">
+                                <div class="card-body">
+                                    <div class="adon-item-list custom-checkbox" *ngFor="let addon of item.addons"
+                                        [ngClass]="{'conditionfailed' : (item.is_multi_select != 1)?checkAddonCondition(addon):false}">
+                                        <!-- //checkbox -->
+
+                                        <input type="checkbox" [id]="'add'+addon.id" name="radioaddon"
+                                            [ngClass]="addon?.isSelected == true ? 'selected' : ''" [value]="addon.name"
+                                            (click)="addOnDetail(addon, item.is_multi_select)"
+                                            [checked]="addon.isSelected">
+                                        <label [for]=" 'add'+ addon.id" *ngIf="item.is_multi_select != 1"
+                                            [ngClass]="addon?.isSelected == true ? 'selected' : ''">
+                                            <h4>
+                                                <!-- {{addon.name}} -->
+                                                {{dataPassService.getLanguageData(addon.name,addon.other_lang_name)}}
+                                            </h4>
+                                            <div class="item-size-price">{{currency_symbol}} {{addon.price}}
+                                            </div>
+                                        </label>
+
+
+
+                                        <!-- //Radio -->
+
+                                        <label class="custom-radio-label" [for]="'add'+ addon.id"
+                                            *ngIf="item.is_multi_select == 1"
+                                            [ngClass]="addon?.isSelected == true ? 'selected' : ''">
+                                            <input type="radio" [id]="'add'+addon.id" name="radioaddon"
+                                                [ngClass]="addon?.isSelected == true ? 'selected' : ''"
+                                                [value]="addon.name" (click)="addOnDetail(addon, item.is_multi_select)"
+                                                [checked]="addon.isSelected">
+                                            <h4>
+                                                <!-- {{addon.name}} -->
+                                                {{dataPassService.getLanguageData(addon.name,addon.other_lang_name)}}
+                                            </h4>
+                                            <div class="item-size-price">{{currency_symbol}} {{addon.price}}
+                                            </div>
+                                        </label>
+
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div *ngFor="let item of removeaddOnData" class="card">
+                            <div class="card-header" data-toggle="collapse" [attr.data-target]="'#add' + item.id"
+                                (expanded)="expanded1($event)" [collapse]="item.state">
+                                <h5>{{'Remove' | translate}} Addon's</h5>
+                                <i class="feather-chevron-down"></i>
+                            </div>
+
+                            <div [id]="'add'+ item.id" class="collapse" data-parent="#addon-item-block">
+                                <div class="card-body">
+                                    <div class="adon-item-list custom-checkbox custom-checkbox-remove"
+                                        *ngFor="let remove of item.addons">
+                                        <!-- //checkbox -->
+                                        <input type="checkbox" [id]="'rmv'+remove.id" name="radioremove"
+                                            [value]="remove.name" (click)="removeDetail(remove)"
+                                            [ngClass]="remove.isSelected == true ? 'selected' : ''"
+                                            [checked]="remove.isSelected">
+                                        <label [for]="'rmv'+remove.id"
+                                            [ngClass]="remove.isSelected == true ? 'selected' : ''">
+                                            <h4>
+                                                <!-- {{remove.name}} -->
+                                                {{dataPassService.getLanguageData(remove.name,remove.other_lang_name)}}
+                                                 </h4>
+                                            <div class="item-size-price">{{currency_symbol}}
+                                                {{remove.price}}
+                                            </div>
+                                        </label>
+
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+
+                </div>
+
+
+            </div>
+
+            <div class="modal-footer"
+                *ngIf="(selectedProduct?.parent_group?.length == 0 || selectedProduct?.parent_group == undefined) && storeDetailData?.ternder_types?.length > 0">
+                <div class="single-item-total-price" *ngIf="finalCalPrice">{{currency_symbol}}
+                    {{finalCalPrice}}</div>
+                <button type="button" class="btn-add-cart btn-dark" [class.disabled]="checkAllAddonCondition()"
+                    (click)="addToCart(selectedProduct)">{{'Add Item' | translate}}
+                </button>
+
+            </div>
+            <div class="modal-footer"
+                *ngIf="selectedProduct?.parent_group?.length > 0 && storeDetailData?.ternder_types?.length > 0">
+                <div class="single-item-total-price" *ngIf="finalCalPrice">{{currency_symbol}}
+                    {{showFinalPrice}}</div>
+                <button type="button" class="btn-add-cart btn-dark" [class.disabled]="checkAllAddonCondition()"
+                    (click)="finalConfirmStructure()">{{'Add Item' | translate}}
+                </button>
+
+            </div>
+        </div>
+    </div>
+</div>
+
+<app-footer></app-footer>

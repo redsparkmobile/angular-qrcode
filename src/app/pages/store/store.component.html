@@ -1,0 +1,120 @@
+<div class="alert alert-stripe" *ngIf="decodeStoreData?.app_urls?.android != '' && mobileHeader != '1'">
+    <div class="container">
+    <button type="button" class="button-close" data-dismiss="alert" (click)="closeApp()">x</button>
+    <div class="app-logo"><img [src]="businessData?.logo_url" onerror="this.src='assets/img/reviewer1.png'" class="img-fluid" alt="" /></div>
+    <div class="app-info">
+    <span>{{'Use app for best experience!' | translate}}</span>
+    {{'Available for android & ios' | translate}}
+    </div>
+    <button type="button" class="button-app" (click)="openApp()">{{'Use App' | translate}}</button>
+    </div>
+</div>
+
+<app-header></app-header>
+<!-- onerror="this.src='assets/images/service-placeholder.jpg';" -->
+<nav class="navbar bg-dark">
+        <div class="item" *ngIf="!loaded">
+            <ngx-skeleton-loader appearance="circle"
+                [theme]="{ width: '40px', height: '40px', 'background-color':'#D3D3D3' }"> </ngx-skeleton-loader>
+        </div>
+        <div class="storelogo" *ngIf="loaded">
+            <img [src]="businessData?.logo_url" onerror="this.src='assets/img/limerr.png'" class="img-fluid">
+        </div>
+        <div class="businessname m-auto" *ngIf="!loaded">
+            <ngx-skeleton-loader [theme]="{  width: '200px', height: '20px', 'background-color':'#D3D3D3' }">
+            </ngx-skeleton-loader>
+        </div>
+        <div class="businessname m-auto" *ngIf="loaded">
+            {{businessData?.name}}
+        </div>
+</nav>
+
+<section class="section-slider">
+    <div *ngIf="!loaded">
+        <ngx-slick-carousel class="carousel" #slickModal="slick-carousel" [config]="sliderEn">
+            <div ngxSlickItem *ngFor="let item of [0, 1, 2]">                
+                    <div class="banner-box">
+                        <ngx-skeleton-loader [theme]="{ width: '100%', height :'200px', 'background-color':'#D3D3D3'}">
+                        </ngx-skeleton-loader>
+                    </div>
+                  
+                </div>
+        </ngx-slick-carousel>
+    </div>
+
+    <div *ngIf="loaded">    
+        <ngx-slick-carousel class="carousel" #slickModal="slick-carousel" [config]="sliderEn" *ngIf="language != 'arabic'">
+            <div ngxSlickItem *ngFor="let slide of bannerList">
+                <div class="banner-box" style="background-image: url('{{ slide?.banner_image }}');"></div>
+            </div>
+    </ngx-slick-carousel> 
+    
+    <ngx-slick-carousel class="carousel" #slickModal="slick-carousel" [config]="sliderAr" *ngIf="language == 'arabic'">
+        <div ngxSlickItem *ngFor="let slide of bannerList">
+            <div class="banner-box" style="background-image: url('{{ slide?.banner_image }}');"></div>
+        </div>
+    </ngx-slick-carousel>
+
+    <div class="search_input">
+        <input placeholder="{{'Search Brand' | translate}}" class="form-control" [(ngModel)]="searchText" />
+        <i class="feather-search"></i>
+    </div>
+
+</div>
+</section>
+
+
+
+
+<section class="section-stores">
+    <div class="container">
+        <div class="row">
+            <div class="col-sm-12">
+                <div class="title text-center">
+                    <h2 *ngIf="!loaded">
+                        <ngx-skeleton-loader
+                            [theme]="{ width: '180px', height: '20px', 'background-color': '#D3D3D3' }"></ngx-skeleton-loader>
+                    </h2>
+                    <h2 *ngIf="loaded">{{'Our Brands' | translate}}</h2>
+                </div>
+            </div>
+        </div>
+        <div class="row form-row" *ngIf="!loaded">
+            <div class="col col-4 col-sm-3" *ngFor="let item of [0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11]">
+                <ngx-skeleton-loader appearance="circle" [theme]="{ 
+                                width :'90px',
+                                height: '90px',
+                                margin:'auto auto 5px auto',
+                               'background-color':'#D3D3D3',
+                               'border-radius':'25px'
+                              }">
+                </ngx-skeleton-loader>
+            </div>
+        </div>
+        <div class="row form-row" *ngIf="loaded">
+            <ng-container *ngIf="( storeData | storeFilter : searchText) as result">
+                <div class="col col-4 col-sm-3" *ngFor="let stdata of result">
+                    <div class="store-box" (click)="selectStore(stdata)">
+                        <!--  -->
+                        <!-- [style.background-image]="getBackgroundImage(stdata?.logo)" -->
+                        <div class="store-box-image"
+                        style="background-image: url('{{ stdata?.logo }}');">
+                            <div class="ribbon-top-left" *ngIf="stdata?.is_store_closed == 1">
+                                <span>{{'CLOSED' | translate}}</span>
+                            </div>
+                        </div>
+                        <h4>{{stdata?.name}}</h4>
+                    </div>
+                </div>
+                <div class="not-found m-auto" *ngIf="result.length === 0">
+                    <span><img src="../assets/img/notfound.png" class="img-fluid" alt="" /></span>
+                    {{'No restaurant found' | translate}}
+                </div>
+            </ng-container>
+
+        </div>
+
+
+       
+    </div>
+</section>

@@ -1,0 +1,200 @@
+<div class="osahan-menu-fotter fixed-bottom bg-white px-3 py-2 text-center d-none" *ngIf="tender_types.length != 0">
+    <div class="row">
+        <div class="col">
+            <a (click)="goToHome()" 
+                [style.color]="storeDetailData?.background_color != '' ? storeDetailData?.background_color : '#49ab43'">
+                <span><i class="feather-home"></i></span>
+                {{'Home' | translate}}
+            </a>
+        </div>
+        <div class="col">
+            <a (click)="checkMyOrder()" 
+                [style.color]="storeDetailData?.background_color != '' ? storeDetailData?.background_color : '#49ab43'">
+                <span><i class="feather-file-text"></i></span>
+                {{'Order' | translate}}
+            </a>
+        </div>
+
+        <div class="col bg-white rounded-circle mt-n4 px-3 py-2 rounded-circle mt-n0 shadow">
+            <span class="cart-filter-count" *ngIf="cartLength > 0">{{cartLength}}</span>
+            <div class=" rounded-circle mt-n0 shadow cart-circle"
+                [style.background-color]="storeDetailData?.background_color != '' ? storeDetailData?.background_color : '#49ab43'">
+                <a (click)="goToCheckout()" class="cart-icon-color"
+                    [style.color]="storeDetailData?.background_color != '' ? storeDetailData?.background_color : '#49ab43'">
+                    <i class="feather-shopping-cart"></i>
+                </a>
+            </div>
+        </div>
+        <div class="col">
+            <a (click)="checkMyAddress()" 
+                [style.color]="storeDetailData?.background_color != '' ? storeDetailData?.background_color : '#49ab43'">
+                <span>
+                    <i class="feather-map-pin"></i>
+                </span>
+                {{'Address' | translate}}
+            </a>
+        </div>
+        <div class="col">
+            <a (click)="checkProfile()" 
+                [style.color]="storeDetailData?.background_color != '' ? storeDetailData?.background_color : '#49ab43'">
+                <span><i class="feather-settings"></i></span>
+                {{'Settings' | translate}}
+            </a>
+        </div>
+    </div>
+</div>
+
+<!-- Desktop Footer -->
+<section class="section-popular-stores py-5">
+    <div class="container">
+        <div class="title text-center mb-4">
+            <h2>Best Places to Eat Across Cities</h2>
+        </div>
+    
+    <div class="row">
+        <aside class="col-sm-12">
+            <div class="store-list">
+            <div class="row">
+                <div class="col col-6 col-sm-4 col-lg-3">
+                    <a>Alkapuri</a>
+                </div>
+                <div class="col col-6 col-sm-4 col-lg-3">
+                    <a>Vadiwadi</a>
+                </div>
+                <div class="col col-6 col-sm-4 col-lg-3">
+                    <a>Race Course</a>
+                </div>
+                <div class="col col-6 col-sm-4 col-lg-3">
+                    <a>Fatehgunj</a>
+                </div>
+                <div class="col col-6 col-sm-4 col-lg-3">
+                    <a>Halol</a>
+                </div>
+                <div class="col col-6 col-sm-4 col-lg-3">
+                    <a>Anand</a>
+                </div>
+                <div class="col col-6 col-sm-4 col-lg-3">
+                    <a>New VIP Road</a>
+                </div>
+                <div class="col col-6 col-sm-4 col-lg-3">
+                    <a>Karelibaug</a>
+                </div>
+                <div class="col col-6 col-sm-4 col-lg-3">
+                    <a>Manjalpur</a>
+                </div>
+                <div class="col col-6 col-sm-4 col-lg-3">
+                    <a>Ankleshwar</a>
+                </div>
+                <div class="col col-6 col-sm-4 col-lg-3">
+                    <a>Sardar Estate</a>
+                </div>
+                <div class="col col-6 col-sm-4 col-lg-3">
+                    <a>India</a>
+                </div>
+                <div class="col col-6 col-sm-4 col-lg-3">
+                    <a>Vadiwadi</a>
+                </div>
+                <div class="col col-6 col-sm-4 col-lg-3">
+                    <a>Race Course</a>
+                </div>
+                <div class="col col-6 col-sm-4 col-lg-3">
+                    <a>Fatehgunj</a>
+                </div>
+                <div class="col col-6 col-sm-4 col-lg-3">
+                    <a>Halol</a>
+                </div>
+                <div class="col col-6 col-sm-4 col-lg-3">
+                    <a>Anand</a>
+                </div>
+                <div class="col col-6 col-sm-4 col-lg-3">
+                    <a>New VIP Road</a>
+                </div>
+                <div class="col col-6 col-sm-4 col-lg-3">
+                    <a>Karelibaug</a>
+                </div>
+                <div class="col col-6 col-sm-4 col-lg-3">
+                    <a>Manjalpur</a>
+                </div>
+               
+            </div>
+            </div>
+        </aside>
+       
+    </div>
+    </div>
+</section>
+<footer class="section-footer pt-5">
+    <div class="container">
+        
+        <section class="footer-top">
+            <div class="row">
+                <aside class="col-sm-3 footer-about">
+                    <article class="pb-3">
+                        <div class="footer-logo"><img class="img-fluid" [src]="storeDataLive.logo" (error)="updateUrl($event)"></div>
+                            <div class="footer-social">
+                                <a title="Facebook" target="_blank" href="javascript:void(0);" [style.background-color]="storeDetailData?.background_color != '' ? storeDetailData?.background_color : '#49ab43'"><i class="feather-facebook"></i></a>
+                                <a title="Instagram" target="_blank" href="javascript:void(0);" [style.background-color]="storeDetailData?.background_color != '' ? storeDetailData?.background_color : '#49ab43'"><i class="feather-instagram"></i></a>
+                                <a title="Youtube" target="_blank" href="javascript:void(0);" [style.background-color]="storeDetailData?.background_color != '' ? storeDetailData?.background_color : '#49ab43'"><i class="feather-youtube"></i></a>
+                                <a title="Twitter" target="_blank" href="javascript:void(0);" [style.background-color]="storeDetailData?.background_color != '' ? storeDetailData?.background_color : '#49ab43'"><i class="feather-twitter"></i></a>
+                            </div>
+                        
+                    </article>
+                </aside>
+                <aside class="col-sm-3">
+                    <h6>Services</h6>
+                    <ul class="list-unstyled hov_footer">
+                        <li> <a routerLink="javascript:void(0);">Delivery Support</a></li>
+                        <li> <a routerLink="javascript:void(0);">Contact Us</a></li>
+                        <li> <a routerLink="/terms">Terms of use</a></li>
+                        <li> <a routerLink="/privacy">Privacy policy</a></li>
+                    </ul>
+                </aside>
+                <aside class="col-sm-3">
+                    <h6>For users</h6>
+                    <ul class="list-unstyled hov_footer">
+                        <li> <a href="javascript:void(0);"> User Login </a></li>
+                        <li> <a href="javascript:void(0);"> User register </a></li>
+                        <li> <a href="javascript:void(0);"> Forgot Password </a></li>
+                        <li> <a href="javascript:void(0);"> Account Setting </a></li>
+                    </ul>
+                </aside>
+                <aside class="col-sm-3">
+                    <h6>More Pages</h6>
+                    <ul class="list-unstyled hov_footer">
+                        <li> <a href="javascript:void(0);"> Trending </a></li>
+                        <li> <a href="javascript:void(0);"> Most popular </a></li>
+                        <li> <a routerLink="javascript:void(0);"> Restaurant Details </a></li>
+                        <li> <a href="javascript:void(0);"> Favorites </a></li>
+                    </ul>
+                </aside>
+                
+            </div>
+           
+            <!-- row.// -->
+        </section>
+        <section class="footer-copyright pb-3 pt-3">
+            <div class="d-flex align-items-center">
+                <p class="mb-0">&copy; {{ currentYear }} <a
+                    href="https://limerrs.com/?utm_source=tableqr&utm_medium=[{{storeDetailData.name}}]"
+                    target="_blank">Limerr</a></p>
+                <p class="text-muted mb-0 ml-auto d-flex align-items-center">
+                    <a href="#" class="d-block"><img alt="#" src="assets/img/btn-android.png" height="40"></a>
+                    <a href="#" class="d-block ml-3"><img alt="#" src="assets/img/btn-iphone.png" height="40"></a>
+                </p>
+            </div>
+        </section>
+        
+    </div>
+    <!-- //container -->
+    
+</footer>
+<!-- Desktop Footer -->
+
+
+<section class="mobile-friendly-message">
+    <div class="mobile-friendly-info">    
+<span><i class="feather-smartphone"></i></span>
+<h2>{{'Limerr QR Code application is mobile friendly.' | translate}}</h2>
+<h4>{{'This application is easy to use on a mobile device.' | translate}}</h4>
+</div>
+</section>

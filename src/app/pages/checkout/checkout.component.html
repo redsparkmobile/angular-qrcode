@@ -1,0 +1,822 @@
+<app-header></app-header>
+
+<ngx-spinner bdColor="rgba(0, 0, 0, 0.8)" size="default" color="#fff" type="ball-spin" [fullScreen]="true">
+    <p style="font-size:18px;color: white;text-align: center;"> Please do not press the back button or close the page.
+    </p>
+    <p style="font-size:18px;color: white;text-align: center;">Your order is being placed...</p>
+</ngx-spinner>
+
+
+<nav class="navbar bg-dark"
+    [style.background-color]="pos_header_message_color != '' ? pos_header_message_color : '#49ab43'">
+    <div class="page-title">{{'Checkout' | translate}}</div>
+</nav>
+
+<section class="section-content">
+    <div class="container">
+        <div class="row">
+            <div class="col-md-12">
+
+                <div class="btn-group d-flex justify-content-center order-type-info" role="group"
+                    aria-label="order-type">
+                    <button
+                        *ngIf="homeData.delivery_status == 1 && decodeData.table_id == 0 && (decodeData.type == 0 || decodeData.type == 2)"
+                        [ngClass]="deliveryBtn ?  'btn btn-dark' : 'btn btn-outline-dark'"
+                        [style.background-color]="(pos_header_message_color != '' &&  deliveryBtn)? pos_header_message_color : ''"
+                        (click)="deliveryClick()">{{'Delivery' | translate}}</button>
+                    <button
+                        *ngIf="homeData.pickup_status == 1 &&  decodeData.table_id == 0 && (decodeData.type == 0 || decodeData.type == 2)"
+                        [ngClass]="pickupBtn ?  'btn btn-dark' : 'btn btn-outline-dark'"
+                        [style.background-color]="(pos_header_message_color != '' &&  pickupBtn)? pos_header_message_color : ''"
+                        (click)="pickupClick()">{{'Pickup' | translate}}</button>
+                    <button
+                        *ngIf="homeData.in_store_status == 1 && decodeData.table_id == 0 && (decodeData.type == 0 || decodeData.type == 2)"
+                        [ngClass]="instoreBtn ?  'btn btn-dark' : 'btn btn-outline-dark'"
+                        [style.background-color]="(pos_header_message_color != '' &&  instoreBtn)? pos_header_message_color : ''"
+                        (click)="instoreClick()">{{'In-Store' | translate}}</button>
+                </div>
+
+                <div
+                    *ngIf="homeData.delivery_status == 1 && decodeData.table_id == 0 && deliveryBtn == true && (decodeData.type == 0 || decodeData.type == 2)">
+
+                    <div class="heading">
+                        <h3>{{'Delivery At' | translate}}</h3>
+                    </div>
+                    <div class="row" *ngIf="addressList.length != 0 && !loaded">
+                        <div class="col-sm-12">
+                            <ngx-skeleton-loader appearance="circle" [theme]="{ 
+                                                width :'350px',
+                                                height: '100px',
+                                               'background-color':'#D3D3D3',
+                                               'border-radius': '10px'
+                                              }">
+                            </ngx-skeleton-loader>
+                        </div>
+                    </div>
+
+                    <div class="row">
+                        <div class="col-sm-12">
+                            <div class="select-address">
+                                <input type="radio" id="customRadioInline1" name="customRadioInline1"
+                                    class="address-radio" (click)="setAddress(tempList)">
+                                <label class="address-radio address_box" for="customRadioInline1">
+
+
+                                    <div class="d-flex align-items-center mb-2"
+                                        *ngIf="addressList.length != 0 && loaded">
+                                        <h6 class="mb-0" *ngIf="tempList.type == 0">{{'Home' | translate}}
+                                        </h6>
+                                        <h6 class="mb-0" *ngIf="tempList.type == 1">{{'Work' | translate}}
+                                        </h6>
+                                        <h6 class="mb-0" *ngIf="tempList.type == 2">{{'Other' | translate}}
+                                        </h6>
+                                        <div class="mb-0 badge badge-success"
+                                            [style.background-color]="pos_header_message_color != '' ? pos_header_message_color : '#49ab43'"
+                                            *ngIf="tempList.set_default == 1"><i class="feather-check-circle"></i>
+                                            {{'Default' | translate}}
+                                        </div>
+                                        <div class="mb-0 badge badge-success"
+                                            [style.background-color]="pos_header_message_color != '' ? pos_header_message_color : '#49ab43'"
+                                            *ngIf="tempList.set_default == 0"><i class="feather-check-circle"></i>
+                                            {{'Selected' | translate}}
+                                        </div>
+                                    </div>
+                                    <p *ngIf="addressList.length != 0 && loaded">
+                                        {{tempList.society_name}}</p>
+                                    <p *ngIf="addressList.length != 0 && loaded">{{tempList.house_no}},
+                                        {{tempList.city}}, {{tempList.state}},
+                                        {{tempList.pincode}}</p>
+
+                                    <div class="row form-row">
+                                        <div class="col col-6" *ngIf="addressList.length != 0 && loaded"> <a
+                                                class="btn btn-sm btn-outline-dark btn-block px-0"
+                                                [style.border-color]="pos_header_message_color != '' ? pos_header_message_color : '#49ab43'"
+                                                href="#" data-toggle="modal" data-target="#changeAddressModal">
+                                                {{'Change Address' |
+                                                translate}} </a>
+                                        </div>
+                                        <div class="col col-6"> <a class="btn btn-sm btn-outline-dark btn-block px-0"
+                                                [style.border-color]="pos_header_message_color != '' ? pos_header_message_color : '#49ab43'"
+                                                href="#" data-toggle="modal" (click)="addNewAddress()"
+                                                data-target="#newAddressModal"> {{'Add New Address' |
+                                                translate}} </a>
+                                        </div>
+                                    </div>
+
+
+                                </label>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+                <div
+                    *ngIf="homeData.pickup_status == 1 && decodeData.table_id == 0 && pickupBtn == true && (decodeData.type == 0 || decodeData.type == 2)">
+
+                    <div class="heading">
+                        <h3>{{'Pickup At' | translate}}</h3>
+                    </div>
+
+
+
+                    <label class="address_box" for="customRadioInline1">
+
+
+                        <p>{{storeDetailData.address}}</p>
+                        <div
+                            *ngIf="loaded && homeData.pickup_status == 1 && decodeData.table_id == 0 && pickupBtn == true && (decodeData.type == 0 || decodeData.type == 2)">
+                            <label>{{'How to identify / Licence Plate' |
+                                translate}}</label>
+                            <div class="input-group ingroup">
+                                <div class="input-group-prepend">
+                                    <span class="input-group-text"><img src="assets/img/license.png"></span>
+                                </div>
+                                <input type="text" class="form-control"
+                                    placeholder="{{'Like, Licence Plate' | translate}}" [(ngModel)]="licence_plate"
+                                    required>
+                            </div>
+                        </div>
+
+
+                    </label>
+
+
+
+
+                </div>
+
+                <div
+                    *ngIf="homeData.in_store_status == 1 && decodeData.table_id == 0 && instoreBtn == true && (decodeData.type == 0 || decodeData.type == 2)">
+                    <div class="heading">
+                        <h3>{{'In-Store At' | translate}}</h3>
+                    </div>
+
+                    <label class="address_box" for="customRadioInline1">
+
+                        <p class="m-0">{{storeDetailData.address}}</p>
+
+                    </label>
+
+                </div>
+
+
+                <div class="heading">
+                    <h3>{{'Your Order' | translate}} </h3>
+                </div>
+                <div *ngIf="loaded">
+
+                    <div class="cart-item-list" *ngFor="let item of cartData; let i= index">
+                        <div class="cart-item-name clearfix">
+                            <!-- <div class="plu_type_veg plu_type_icon" 
+                                                *ngIf="item.plu_type == 3">
+                                                <span></span>
+                                            </div> -->
+                            <div class="plu_type_egg plu_type_icon" *ngIf="item.plu_type == 2">
+                                <span></span>
+                            </div>
+                            <div class="plu_type_nonveg plu_type_icon" *ngIf="item.plu_type == 1">
+                                <span></span>
+                            </div>
+                            <div class="plu_type_veg plu_type_icon" *ngIf="item.plu_type == 0">
+                                <span></span>
+                            </div>
+                            <!-- <span>{{item.name}}</span>  -->
+                            <span>{{dataService.getLanguageData(item.name,item.display_name_language2)}}</span>
+                        </div>
+                        <div class="cart-item-price">
+                            {{currency_symbol}} {{item.price}}
+                        </div>
+
+                        <div class="count-number float-right">
+                            <button type="button" [disabled]="item.quantity <= item.old_quantity"
+                                class="btn-sm left dec btn btn-light text-danger" (click)="dec(i)">
+                                <i class="feather-minus"></i>
+                            </button>
+                            <span class="count-number-input" type="text">{{item.quantity}}</span>
+                            <button type="button" class="btn-sm right inc btn btn-light text-success" (click)="inc(i)">
+                                <i class="feather-plus"></i>
+                            </button>
+                        </div>
+                        <div class="cart-item-total-price">
+                            {{currency_symbol}} {{item.calPrice}}
+                        </div>
+
+                        <div *ngIf="item?.addOnItemAry.length > 0 || item?.removeItemAry.length > 0">
+                            <div class="cart_addon_wrap">
+                                <div *ngIf="item?.addOnItemAry.length > 0">
+                                    <div class="add-item-name d-flex align-items-center"
+                                        *ngFor="let addon of item?.addOnItemAry">
+                                        <div class="addon_item_name"> + {{addon.name}} </div>
+                                        <div class="add-item-price ml-auto">{{addon.price}}</div>
+                                    </div>
+
+                                </div>
+
+                                <div *ngIf="item?.removeItemAry">
+                                    <div class="remove-item-name" *ngFor="let remove of item?.removeItemAry">
+                                        - {{remove.name}}
+                                    </div>
+                                </div>
+
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+                <div class="whitebox" *ngIf="!loaded">
+                    <div class="bg-white p-3 clearfix border-bottom">
+                        <div class="m-0" *ngIf="userData">
+                            <ngx-skeleton-loader
+                                [theme]="{ width: '70px', height: '20px', 'background-color':'#D3D3D3'}">
+                            </ngx-skeleton-loader>
+                        </div>
+                        <p class="mb-1"><ngx-skeleton-loader
+                                [theme]="{ width: '120px', height: '20px', 'background-color':'#D3D3D3'}">
+                            </ngx-skeleton-loader>
+                            <span class="float-right text-dark"><ngx-skeleton-loader
+                                    [theme]="{ width: '80px', height: '20px', 'background-color':'#D3D3D3'}">
+                                </ngx-skeleton-loader></span>
+                        </p>
+                        <p class="mb-1"><ngx-skeleton-loader
+                                [theme]="{ width: '120px', height: '20px', 'background-color':'#D3D3D3'}">
+                            </ngx-skeleton-loader>
+                            <span class="float-right text-dark"><ngx-skeleton-loader
+                                    [theme]="{ width: '80px', height: '20px', 'background-color':'#D3D3D3'}">
+                                </ngx-skeleton-loader></span>
+                        </p>
+                        <div *ngIf="finalTax.length != 0">
+                            <div *ngFor="let item of finalTax">
+                                <p class="mb-1">
+                                    <ngx-skeleton-loader
+                                        [theme]="{ width: '120px', height: '20px', 'background-color':'#D3D3D3'}">
+                                    </ngx-skeleton-loader>
+                                    <span class="float-right text-dark">
+                                        <ngx-skeleton-loader
+                                            [theme]="{ width: '80px', height: '20px', 'background-color':'#D3D3D3'}">
+                                        </ngx-skeleton-loader></span>
+                                </p>
+                            </div>
+                        </div>
+                        <hr>
+                        <h6 class="font-weight-bold mb-0"><ngx-skeleton-loader
+                                [theme]="{ width: '120px', height: '25px', 'background-color':'#D3D3D3'}">
+                            </ngx-skeleton-loader>
+                            <span class="float-right"><ngx-skeleton-loader
+                                    [theme]="{ width: '80px', height: '25px', 'background-color':'#D3D3D3'}">
+                                </ngx-skeleton-loader></span>
+                        </h6>
+
+                    </div>
+                </div>
+
+                <div class="whitebox" *ngIf="loaded">
+
+                    <div class="username" *ngIf="userData"> {{userData.name}}</div>
+                    <div class="item-total">
+                        <div class="row form-row mb-2">
+                            <div class="col col-6">
+                                {{'Item Total' | translate}}
+                            </div>
+                            <div class="col col-6 text-right">
+                                <span>{{currency_symbol}} {{itemTotal}}</span>
+                            </div>
+                        </div>
+
+                    </div>
+
+                    <div class="item-total" *ngIf="finalTax.length != 0">
+                        <div class="row form-row mb-2" *ngFor="let item of finalTax">
+                            <div class="col col-6">
+                                {{item.display_name}}
+                            </div>
+                            <div class="col col-6 text-right">
+                                <span>{{currency_symbol}} {{item.tax_cal |
+                                    number : '1.2-2'}}</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="item-total"
+                        *ngIf="storeDetailData.deliver_charge_km > 0 && deliveryBtn == true && pickupBtn == false && itemTotal != 0">
+                        <div class="row form-row mb-2">
+                            <div class="col col-6">
+                                {{'Delivery Fees' | translate}}
+                            </div>
+                            <div class="col col-6 text-right">
+                                <span>{{currency_symbol}} {{distance_total | number
+                                    : '1.2-2'}}</span>
+                            </div>
+                        </div>
+                    </div>
+                    <hr>
+                    <div class="topay">
+                        <div class="row form-row">
+                            <div class="col col-6">
+                                {{'TO PAY' | translate}}
+                            </div>
+                            <div class="col col-6 text-right">
+                                <span>{{currency_symbol}} {{subTotal}}</span>
+                            </div>
+                        </div>
+                    </div>
+
+
+                </div>
+
+
+
+
+                <div
+                    *ngIf="!loaded && homeData.pickup_status == 1 && decodeData.table_id == 0 && pickupBtn == true && (decodeData.type == 0 || decodeData.type == 2)">
+                    <ngx-skeleton-loader [theme]="{ width: '100%', height: '30px', 'background-color':'#D3D3D3'}">
+                    </ngx-skeleton-loader>
+                </div>
+
+                <div class="whitebox p-3">
+                    <div *ngIf="!loaded">
+                        <ngx-skeleton-loader
+                            [theme]="{ width: '330px', height: '25px', 'border-radius': '10px', 'background-color':'#D3D3D3'}">
+                        </ngx-skeleton-loader>
+                    </div>
+
+                    <div *ngIf="loaded" class="form-group">
+                        <textarea type="text" class="form-control" (keypress)="allowAlphaNumericSpace($event)"
+                            placeholder="{{'Add additional information regarding this order' | translate}}"
+                            [(ngModel)]="notetext.info" name="info" #info="ngModel" rows="3"></textarea>
+                    </div>
+                    <div *ngIf="loaded">
+                        <label>{{'Your Name' | translate}}</label>
+                        <input type="text" class="form-control" placeholder="{{'Enter your name' | translate}}"
+                            [(ngModel)]="userData.name" name="name" #name="ngModel" required>
+                    </div>
+                </div>
+
+                <div class="whitebox p-3" *ngIf="!loaded">
+                    <ngx-skeleton-loader [theme]="{ width: '150px', height:'25px','background-color':'#D3D3D3'}">
+                    </ngx-skeleton-loader>
+                    <ngx-skeleton-loader [theme]="{ width: '100%', height:'20px', 'background-color':'#D3D3D3'}">
+                    </ngx-skeleton-loader>
+                    <ngx-skeleton-loader [theme]="{ width: '100%', height:'20px', 'background-color':'#D3D3D3'}">
+                    </ngx-skeleton-loader>
+                </div>
+                <div class="whitebox p-3" *ngIf="loaded">
+                    <div class="item-total-amount">
+                        <div class="row form-row">
+                            <div class="col col-6">
+                                <div *ngIf="cartData.length > 0">
+                                    {{'Total Amount' | translate}}
+                                </div>
+                            </div>
+                            <div class="col col-6 text-right"><span>{{currency_symbol}} {{subTotal}} </span></div>
+                        </div>
+                    </div>
+                    <!-- //Food Castle has no option to continues order according to pk -->
+                    <div class="text-center" style="padding-bottom: 5px;"
+                        *ngIf="decodeData.table_id != 0 && storeDetailData.is_running_order == 1">
+                        <button type="submit" class="btn-order" [disabled]="cartData.length == 0"
+                            (click)="checkTableThen('continue')"
+                            [style.background-color]="pos_header_message_color != '' ? pos_header_message_color : '#49ab43'">
+                            {{'CONTINUE ORDER' | translate}}
+                        </button>
+                    </div>
+                    <div class="text-center">
+                        <button type="submit" class="btn-order" [disabled]="cartData.length == 0"
+                            (click)="checkTableThen('proceed')"
+                            [style.background-color]="pos_header_message_color != '' ? pos_header_message_color : '#49ab43'">
+                            {{'PROCEED TO PAY' | translate}}</button>
+                        <button id="openModalButton" [hidden]="true" data-toggle="modal"
+                            data-target="#paymentModal">{{'Open Modal' | translate}}</button>
+                        <button id="openModalSmobile" [hidden]="true" data-toggle="modal"
+                            data-target="#confirmSmobileModal">{{'Open Modal' | translate}}</button>
+                    </div>
+
+                </div>
+
+            </div>
+        </div>
+    </div>
+</section>
+
+<div class="modal fade modal-add-address" id="newAddressModal" tabindex="-1" role="dialog"
+    aria-labelledby="exampleModalLabel" aria-hidden="true" data-backdrop="static" data-keyboard="false">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title heading_font">{{'Add Delivery Address' | translate}}</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true" (click)="closeAddModel()"><i class="feather-x"></i></span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <form class="w-100" #loginpage="ngForm" (ngSubmit)="addAddress()">
+
+                    <div class="form-group">
+                        <label class="form-label">{{'Delivery Area' | translate}}</label>
+                        <div class="input-group">
+                            <input type="text" id="autocomplete" placeholder="{{'Search Location' | translate}}"
+                                class="form-control" ngx-google-places-autocomplete
+                                [(ngModel)]="selectedAddress.address" name="address" [options]="autocompleteOptions"
+                                (onAddressChange)="placeCallback($event)" />
+
+                            <div class="input-group-append"><button type="button" class="btn btn-outline-secondary">
+                                    <i class="feather-map-pin"></i></button></div>
+                        </div>
+
+                    </div>
+                    <div class="form-group">
+                        <agm-map [latitude]="latitude" [longitude]="longitude" [zoom]="zoom">
+                            <agm-marker [latitude]="latitude" [longitude]="longitude"></agm-marker>
+                        </agm-map>
+                    </div>
+                    <div class="form-group"><label class="form-label">{{'Room No / Flat No / Floor' |
+                            translate}} </label>
+                        <input placeholder="{{'Room No / Flat No / Floor' | translate}}" type="text"
+                            class="form-control" [(ngModel)]="addressDetail.house_no" name="house_no"
+                            #house_no="ngModel">
+                    </div>
+                    <div class="form-group"><label class="form-label">{{'Area / Society / Street Name' |
+                            translate}}
+                            *</label>
+                        <input placeholder="{{'Area / Society / Street Name' | translate}}" type="text"
+                            class="form-control" required [(ngModel)]="addressDetail.society_name" name="society_name"
+                            #society_name="ngModel">
+                    </div>
+                    <div class="form-group"><label class="form-label">{{'Phone Number' | translate}}
+                            *</label>
+                        <input placeholder="{{'Phone Number' | translate}}" type="number" class="form-control" required
+                            [(ngModel)]="addressDetail.phone" name="phone" #phone="ngModel" pattern="[0-9]{8,12}">
+                        <span class="help-block" style="color: red;"
+                            *ngIf="phone.errors && (phone.touched || loginpage.submitted)">
+                            {{'Phone number at least 8 digits required.' | translate}}
+                        </span>
+                    </div>
+                    <div class="form-group"><label class="form-label">{{'City' | translate}} </label>
+                        <input placeholder="{{'City' | translate}}" type="text" class="form-control"
+                            [(ngModel)]="addressDetail.city" name="city" #city="ngModel">
+                    </div>
+                    <div class="form-group"><label class="form-label">{{'State' | translate}} </label>
+                        <input placeholder="{{'State' | translate}}" type="text" class="form-control"
+                            [(ngModel)]="addressDetail.state" name="state" #state="ngModel">
+                    </div>
+                    <div class="form-group"><label class="form-label">{{'Pincode' | translate}} </label>
+                        <input placeholder="{{'Pincode' | translate}}" type="text" class="form-control"
+                            [(ngModel)]="addressDetail.pincode" name="pincode" (keypress)="keyPress($event);"
+                            minlength=4 maxlength=10 #pincode="ngModel">
+                    </div>
+                    <div class="form-group address_type">
+                        <div class="row form-row">
+                            <div class="col col-4">
+                                <div class="rediobtn" (click)="homeClick();">
+                                    <input type="radio" required [(ngModel)]="addressDetail.type" name="type"
+                                        #type="ngModel" value="0">
+                                    <label>
+                                        <span>{{'Home' | translate}}</span>
+                                    </label>
+                                </div>
+                            </div>
+                            <div class="col col-4">
+                                <div class="rediobtn" (click)="workClick()">
+                                    <input type="radio" required [(ngModel)]="addressDetail.type" name="type"
+                                        #type="ngModel" value="1">
+                                    <label>
+                                        <span>{{'Work' | translate}}</span>
+                                    </label>
+                                </div>
+                            </div>
+                            <div class="col col-4">
+                                <div class="rediobtn" (click)="otherClick()">
+                                    <input type="radio" required [(ngModel)]="addressDetail.type" name="type"
+                                        #type="ngModel" value="2">
+                                    <label>
+                                        <span>{{'Other' | translate}}</span>
+                                    </label>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="custom-checkbox">
+                        <input type="checkbox" class="" id="customCheckBox1" [checked]="isChecked == true"
+                            (change)="isAllSelected($event)">
+                        <label class="" for="customCheckBox1">{{'Default' |
+                            translate}}</label>
+                    </div>
+
+
+
+                </form>
+            </div>
+            <div class="modal-footer px-0">
+                <div class="row w-100">
+                    <div class="col-6">
+                        <button type="button" class="btn btn btn-light btn-block" data-dismiss="modal"
+                            (click)="closeAddModel()">{{'Close' | translate}}</button>
+                    </div>
+                    <div class="col-6" *ngIf="!isAddEdit">
+                        <button type="button" class="btn btn-primary btn-block" data-dismiss="modal"
+                            [style.background-color]="pos_header_message_color != '' ? pos_header_message_color : '#49ab43'"
+                            (click)="addAddress();" [disabled]="loginpage.invalid">{{'Add' | translate}}</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade modal-change-address" id="changeAddressModal" tabindex="-1" role="dialog"
+    aria-labelledby="exampleModalLabel" aria-hidden="true" data-backdrop="static" data-keyboard="false">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title heading_font ">{{'Change Delivery Address' | translate}}</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true"><i class="feather-x"></i></span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="row" *ngIf="addressListForChange.length != 0 && loaded">
+                    <div class="col-sm-12">
+                        <div class="select-address" *ngFor="let addressOne of addressListForChange">
+                            <input type="radio" id="customRadioInline1" name="customRadioInline1" class="address-radio">
+                            <label class="address-label address_box" for="customRadioInline1">
+                                <div (click)="changeAddressList(addressOne)" data-dismiss="modal">
+
+                                    <div class="d-flex align-items-center mb-2">
+                                        <h6 class="mb-0" *ngIf="addressOne.type == 0">{{'Home' | translate}}</h6>
+                                        <h6 class="mb-0" *ngIf="addressOne.type == 1">{{'Work' | translate}}</h6>
+                                        <h6 class="mb-0" *ngIf="addressOne.type == 2">{{'Other' | translate}}</h6>
+                                        <div class="badge badge-success"
+                                            [style.background-color]="pos_header_message_color != '' ? pos_header_message_color : '#49ab43'"
+                                            *ngIf="addressOne.set_default == 1"><i class="feather-check-circle"></i>
+                                            {{'Default' | translate}}</div>
+                                    </div>
+                                    <p>{{addressOne.society_name}}</p>
+                                    <p>{{addressOne.house_no}},
+                                        {{addressOne.city}}, {{addressOne.state}},
+                                        {{addressOne.pincode}}</p>
+
+                                </div>
+                            </label>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade modalPayment" id="paymentModal" tabindex="-1" role="dialog" aria-labelledby="infoModalLabel"
+    aria-hidden="true" data-backdrop="static" data-keyboard="false">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title heading_font ">{{'Select payment method' | translate}}</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <i class="feather-x"></i>
+                </button>
+            </div>
+
+            <div class="modal-body">
+                <div class="payment-options">
+                    <div class="payment-type-box" *ngFor="let ternder_type of ternder_types"
+                        (click)="setTenderProfile(ternder_type);">
+                        <div *ngIf="ternder_type.type == 0">
+                            <button class="d-flex align-items-center" type="button" data-dismiss="modal"
+                                data-target="#confirCashModal" data-toggle="modal">
+                                <div class="cardicon"> <img alt="#" [src]="ternder_type?.pos_tender_profile_image"
+                                        onerror="this.src='assets/img/img_payment_card.png';" class="img-fluid"> </div>
+                                {{ternder_type?.name}}
+                                <i class="feather-chevron-right"></i>
+                            </button>
+                        </div>
+                        <div *ngIf="ternder_type.type == 1">
+                            <button type="button" data-dismiss="modal" data-target="#confirUpiModal"
+                                data-toggle="modal">
+                                <div class="cardicon"> <img alt="#" [src]="ternder_type?.pos_tender_profile_image"
+                                        onerror="this.src='assets/img/img_payment_card.png';" class="img-fluid"> </div>
+                                <span>{{ternder_type?.name}}
+                                </span>
+                                <i class="feather-chevron-right"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="no-payment-type" *ngIf="ternder_types.length == 0">
+                        <div class=" text-center p-4 ">
+                            <img alt="#" src="assets/img/img_payment_card.png"
+                                class="img-fluid mx-auto d-block thankimg">
+                            <h5 class="font-weight-bold">{{'No Payment Method Found' | translate}}</h5>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="confirCashModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel"
+    aria-hidden="true" data-backdrop="static" data-keyboard="false">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-body">
+                <div class="confirmation-message">
+                    <span>{{'Are you sure' | translate}}</span>
+                    {{'you want to continue?' | translate}}
+                </div>
+
+                <form class="">
+                    <div class="row">
+                        <div class="col col-6">
+                            <a href="javascript:void(0);" class="btn btn-success btn-block" data-dismiss="modal"
+                                aria-label="Close" (click)="paymentMethod()">{{'OK' | translate}}</a>
+                        </div>
+                        <div class="col col-6">
+                            <a href="javascript:void(0);" data-dismiss="modal" aria-label="Close"
+                                class="btn btn-danger btn-block">{{'CANCEL' | translate}}</a>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade modalPayment" id="confirUpiModal" tabindex="-1" role="dialog" aria-hidden="true"
+    data-backdrop="static">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title heading_font ">{{'Select payment method' | translate}}</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <i class="feather-x"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+
+                <div class="payment-options">
+
+                    <div class="payment-type-box" *ngFor="let payment of business_payment"
+                        (click)="setPayment(payment);">
+                        <div *ngIf="payment.name != 'myfatoorah'">
+                            <button type="button" data-dismiss="modal">
+                                <div class="cardicon"> <img alt="#" [src]="payment?.image"
+                                        onerror="this.src='assets/img/img_payment_card.png';" class="img-fluid"> </div>
+                                <div class="cardtext">
+                                    <h5 class="card-title">{{payment?.title}}</h5>
+                                    <span>{{payment?.sub_title}}</span>
+                                </div>
+                                <i class="feather-chevron-right"></i>
+                            </button>
+
+                        </div>
+                        <div *ngIf="payment.name == 'myfatoorah'">
+                            <button type="button" data-dismiss="modal" data-target="#confirmFatoorahModal"
+                                data-toggle="modal">
+                                <div class="cardicon"> <img alt="#" [src]="payment?.image"
+                                        onerror="this.src='assets/img/my-fatoorah.png';" class="img-fluid"> </div>
+                                <div class="cardtext">
+                                    <h5>{{payment?.title}}</h5>
+                                    <span>{{payment?.sub_title}}</span>
+                                </div>
+                                <i class="feather-chevron-right ml-auto"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="py-5 osahan-coming-soon d-flex justify-content-center  bg-white vh-100"
+                        *ngIf="business_payment.length == 0">
+                        <div class="col-md-6">
+                            <div class=" text-center p-4 ">
+                                <img alt="#" src="assets/img/img_payment_card.png"
+                                    class="img-fluid mx-auto d-block thankimg">
+                                <h5 class="font-weight-bold">{{'No Payment Method Found' | translate}}</h5>
+                            </div>
+
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade modalPayment" id="confirmFatoorahModal" tabindex="-1" role="dialog"
+    aria-labelledby="exampleModalLabel" aria-hidden="true" data-backdrop="static" data-keyboard="false">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title heading_font ">{{'Fatoorah Payment' | translate}}</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <form class="w-100" #paymentpage="ngForm">
+
+                    <div class="payment-type-box" *ngFor="let payment of paymenyOptionData">
+                        <button type="button" data-dismiss="modal" (click)="execute_payment(payment);paymentMethod()">
+                            <div class="cardicon">
+                                <img [src]="payment?.ImageUrl" class="">
+                            </div>
+                            <span class="ml-2">{{payment?.PaymentMethodEn}}</span>
+                        </button>
+                    </div>
+
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="confirmSmobileModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel"
+    aria-hidden="true" data-backdrop="static" data-keyboard="false">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-body">
+                <form #smobileForm="ngForm">
+                    <div class="confirmation-message">
+                        <span>{{'Total Amount' | translate}} : {{currency_symbol}} {{subTotal}}</span>
+                    </div>
+                    <div class="form-group">
+                        <label for="exampleInputNameFirst">{{'Payment Check' | translate}} *</label>
+                        <ng-select placeholder="{{'Select Payment' | translate}}" type="text" [items]="serviceNumberData"
+                            bindLabel="value" bindValue="key" [(ngModel)]="userData.service_number" name="service_number"
+                            #service_number="ngModel" [clearable]="false" required>
+                        </ng-select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="exampleInputNameFirst">{{'Merchant Type' | translate}} *</label>
+                        <ng-select placeholder="{{'Select merchant type' | translate}}" type="text" [items]="merchantData"
+                            bindLabel="value" bindValue="key" [(ngModel)]="userData.merchant_id" name="merchant_id"
+                            #merchant_id="ngModel" [clearable]="false" required>
+                        </ng-select>
+                    </div>
+                    <div class="form-group">
+                        <label for="exampleInputEmail1">{{'Email' | translate}} *</label>
+                        <input type="email" placeholder="{{'Enter email address' | translate}}" class="form-control" pattern="^\w+([\.-]?\w+)*@\w+([\.-]?\w+)*(\.\w{2,3})+$"
+                            required [(ngModel)]="userData.email" name="email" #email="ngModel">
+                    </div>
+                    <div class="form-group">
+                        <label for="exampleInputNumber2">{{'Phone Number' | translate}} *</label>
+                        <input placeholder="{{'Enter phone number' | translate}}" type="number" class="form-control"
+                            required [(ngModel)]="userData.phone" name="phone" #phone="ngModel" pattern="[0-9]{8,12}">
+                    </div>
+
+
+                    <div class="row">
+                        <div class="col col-6">
+                            <button href="javascript:void(0);" class="btn btn-success btn-block" data-dismiss="modal"
+                                aria-label="Close" (click)="paySmobile()" [disabled]="!smobileForm.form.valid">{{'PAY' |
+                                translate}}</button>
+                        </div>
+                        <div class="col col-6">
+                            <button href="javascript:void(0);" data-dismiss="modal" aria-label="Close"
+                                class="btn btn-danger btn-block">{{'CANCEL' | translate}}</button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<button id="openErrorButton" [hidden]="true" data-toggle="modal" data-target="#errorModal">{{'Error Modal' |
+    translate}}</button>
+
+<div class="modal fade infoModal order_failed_modal" id="errorModal" tabindex="-1" role="dialog"
+    aria-labelledby="infoModalLabel" aria-hidden="true" data-backdrop="static" data-keyboard="false">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-body ">
+                <button type="button" class="close" (click)="goToHome()" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+                <img [src]="storeDetailData?.logo" class="restaurant-pic">
+                <div class="single-store-details">
+                    <div class="">
+                        <h2 class="font-weight-bold text-center">{{'Order Place Failed' | translate}}</h2>
+                        <div class="restaurant_contact_dtl text-center">
+
+                            <p class="m-0">
+                                {{'Order Reference No.' | translate}}
+                            </p>
+                            <h2 class="text-danger font-weight-bold">{{transaction_id}}</h2>
+                            <p class="mb-0 text-success">{{'Please save this reference number for future reference.' |
+                                translate}}</p>
+                            <p class="mb-1">{{'For other related queries please contact us.' | translate}}</p>
+                            <p class="m-0 phone" *ngIf="storeDetailData?.phone != ''"><a
+                                    href="tel:{{storeDetailData.phone}}">
+                                    <i class="feather-phone"></i>
+                                    {{storeDetailData?.phone}}</a></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<app-footer></app-footer>

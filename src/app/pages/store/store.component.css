@@ -1,0 +1,15 @@
+
+
+.not-found {
+    color: #000;
+    font-size: 18px;
+    margin-left: 10px;
+    font-weight: bold;
+    text-transform: uppercase;
+    padding-top: 100px;
+}
+.not-found span {
+    display: block;
+    margin: auto auto 1rem auto;
+    width: 80px;
+}

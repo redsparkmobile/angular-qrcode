@@ -1,0 +1,29 @@
+<div class="login-page">
+    <div class="account-box p-0">
+        <div class="login-logo">
+            <i class="feather-smartphone" [style.color]="pos_header_message_color != '' ? pos_header_message_color : '#000000'"></i>
+          </div>
+          <h2>{{'Verify your phone number' | translate}}</h2>
+          <h4>{{'Enter your OTP code here' | translate}}</h4>
+          <h4>{{country_code}}{{phone}}</h4>
+
+      
+        <form action="home.html" #verifyForm="ngForm">
+            <div class="form-group">
+                <ng-otp-input class="otp-box" (onInputChange)="onOtpChange($event)" [config]="config"
+                    required></ng-otp-input>
+
+            </div>
+            <div class="form-group">
+            <button class="btn btn-primary btn-block"
+                (click)="verifyOTP()" [disabled]="!verifyForm.form.valid"
+                [style.background-color]="pos_header_message_color != '' ? pos_header_message_color : '#49ab43'">{{'Verify Now' | translate}}</button>
+            </div>
+        </form>
+        <div class="text-center">
+            <a routerLink="/login" [style.color]="pos_header_message_color != '' ? pos_header_message_color : '#49ab43'">               
+                    {{'Already an account? Sign in' | translate}}
+            </a>
+        </div>
+    </div>
+</div>

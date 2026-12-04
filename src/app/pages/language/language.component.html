@@ -1,0 +1,47 @@
+<app-header></app-header>
+
+<nav class="navbar bg-dark" [style.background-color]="pos_header_message_color != '' ? pos_header_message_color : '#49ab43'">
+    <div class="page-title">
+        <a class="arrow-back" routerLink="/profile">
+            <i class="feather-arrow-left"></i>
+        </a>
+        {{'Change Language' | translate}}
+    </div>
+</nav>
+
+
+<section class="section-content"> 
+<div class="container">
+    <div class="row">
+        <div class="col-sm-12">
+            <div class="form-box">
+                <form action="language.html" #languagepage="ngForm">
+                    <div class="address_type">
+                        <div class="row">
+                            <div class="col col-6">
+                            <div class="rediobtn" (click)="switchLang('0');">
+                                <input type="radio" [(ngModel)]="languagedata.type" name="type"
+                                    #type="ngModel" value="0">
+                                <label>
+                                    <span>{{store_details.primary_language_name | capitalizeFirstLetter }}</span>
+                                </label>
+                            </div>
+                            </div>
+                            <div class="col col-6">
+                            <div class="rediobtn" (click)="switchLang('1')">
+                                <input type="radio" [(ngModel)]="languagedata.type" name="type"
+                                    #type="ngModel" value="1">
+                                <label>
+                                    <span>{{store_details.secondary_language_name | capitalizeFirstLetter }}</span>
+                                </label>
+                            </div>
+                            </div>
+                        </div>                
+                    </div>    
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+</section>
+<app-footer></app-footer>

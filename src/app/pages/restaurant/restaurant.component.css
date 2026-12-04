@@ -1,0 +1,19 @@
+
+.conditionfailed{
+  opacity: 0.2;
+  pointer-events: none;
+}
+
+.no-banner-search-container {
+  padding: 20px 15px 15px 15px;
+  background: #f7f7f7;
+  display: block;
+  width: 100%;
+}
+
+.no-banner-search-container .search_input {
+  max-width: 100%;
+  width: 100%;
+  margin: 0 auto;
+}
+

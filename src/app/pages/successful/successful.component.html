@@ -1,0 +1,25 @@
+<app-header></app-header>
+
+
+<section class="section-thankyou">
+    <div class="thankyou-message">
+        <span class="thankyou-icon">
+            <img alt="#" src="assets/img/thumbs-up.png" class="img-fluid">
+        </span>
+        <h2>{{'Thank you' | translate}}</h2>
+        <h4>{{'Your order placed Successfully' | translate}}</h4>
+        <p>{{name}} {{'will confirm your order soon.' | translate}}</p>
+        <div class="order-number"><strong>{{'Order No.' | translate}} #{{store_order_id}}</strong> </div>
+        <a (click)="viewDetail(order_no)"
+        class="btn btn-primary btn-vieworder"
+        [style.background-color]="pos_header_message_color != '' ? pos_header_message_color : '#49ab43'">
+        {{'View Order Details' | translate}}</a>
+        <br>
+        <a routerLink="/home" class="back-to-home">
+            {{'Back to Home' | translate}}
+        </a>
+    </div>
+   
+</section>
+
+<app-footer></app-footer>

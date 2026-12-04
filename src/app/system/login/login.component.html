@@ -1,0 +1,66 @@
+<ngx-spinner bdColor="" size="default" color="#000" type="ball-spin" [fullScreen]="true">
+</ngx-spinner>
+
+<div class="login-page">
+
+
+  <div class="account-box p-0">
+    <div class="login-logo">
+      <img [src]="storelogo" class="img-fluid" alt="">
+    </div>
+    <h2>{{'Get Started' | translate}}</h2>
+    <h4>{{'Enter your mobile number and we will send an OTP to continue' | translate}}</h4>
+
+    <form #loginForm="ngForm">
+      <div class="form-group">
+        <div class="inputbox">
+          <ng-select class="custom-select-dropdown" type="number" [searchable]="true" [items]="countryData"
+            bindLabel="label" bindValue="label" placeholder="{{'Code' | translate}}" [(ngModel)]="user.country_code" name="country_code"
+            #country_code="ngModel" [clearable]="false" required>
+
+            <ng-template ng-label-tmp let-item="item">
+              <span class="flag-icon"><img [src]="item.image" (error)="updateUrl($event)" alt="" /></span>
+              <b>{{item.label}}</b>
+            </ng-template>
+            <ng-template ng-option-tmp let-item="item" let-index="index">
+              <span class="flag-icon"><img [src]="item.image" (error)="updateUrl($event)" alt="" /></span>
+              <b>{{item.label}}</b>
+            </ng-template>
+          </ng-select>
+
+          <input type="number" [(ngModel)]="user.phone" name="phone" #phone="ngModel" placeholder="{{'Enter Phone Number' | translate}}"
+            class="form-control" id="exampleInputEmail1" aria-describedby="emailHelp" pattern="[0-9]{8,12}" required>
+
+        </div>
+
+
+        <div style="color: red;" *ngIf="phone.invalid && (phone.dirty || phone.touched)">
+          <div *ngIf="phone.errors.required">
+            {{'Phone number is required.' | translate}}
+          </div>
+          <div *ngIf="phone.errors.pattern">
+            {{'Phone number must be 8 to 12 digits.' | translate}}
+          </div>
+        </div>
+
+      </div>
+      <div class="form-group">
+        <button class="btn btn-primary btn-block" (click)="checkOtpSend()" [disabled]="!loginForm.form.valid"
+          [style.border-color]="pos_header_message_color != '' ? pos_header_message_color : '#000000'"
+          [style.background-color]="pos_header_message_color != '' ? pos_header_message_color : '#000000'">{{'Login' |
+          translate}}</button>
+      </div>
+    </form>
+    <div class="text-center">
+      <p>{{'By continuing, I agree to the' | translate}} <a routerLink="/terms"
+          [style.color]="pos_header_message_color != '' ? pos_header_message_color : '#000000'"> {{'Terms of Service' | translate}}</a>
+        {{'And' | translate}} <a routerLink="/privacy"
+          [style.color]="pos_header_message_color != '' ? pos_header_message_color : '#000000'">
+          {{'Privacy Policy' | translate}}</a></p>
+      <a routerLink="/home" [style.color]="pos_header_message_color != '' ? pos_header_message_color : '#000000'"
+        class="">{{'Go to Homepage' | translate}}</a>
+    </div>
+  </div>
+
+
+</div>

@@ -1,0 +1,341 @@
+/* Order Tracking Card Styles */
+.order-tracking-card {
+    padding: 16px;
+    background: #fff;
+    border-radius: 12px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.08);
+}
+
+/* Order Header Section */
+.order-header-section {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 12px;
+}
+
+.order-info-left .order_status_text {
+    font-size: 16px;
+    font-weight: 700;
+    color: #333;
+    margin-bottom: 4px;
+}
+
+.order-info-left .invoice-number {
+    font-weight: 400;
+    color: #666;
+}
+
+.order-info-left .order_date_detail {
+    font-size: 13px;
+    color: #888;
+    margin-top: 2px;
+}
+
+/* Order Status Badge */
+.order-status-badge-wrap {
+    flex-shrink: 0;
+}
+
+.order-status-badge {
+    display: inline-block;
+    padding: 6px 14px;
+    border-radius: 4px;
+    font-size: 12px;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.order-status-badge.online {
+    background-color: #ff0000;
+    color: #fff;
+}
+
+.order-status-badge.cancelled {
+    background-color: #dc3545;
+    color: #fff;
+}
+
+/* Divider */
+.order-header-divider {
+    border-bottom: 1px dashed #ddd;
+    margin: 12px 0 16px 0;
+}
+
+/* Order Tracking Timeline */
+.order-tracking-timeline {
+    display: flex;
+    flex-direction: column;
+    padding: 8px 0 16px 0;
+}
+
+.tracking-step {
+    display: flex;
+    align-items: flex-start;
+    position: relative;
+    min-height: 52px;
+}
+
+.tracking-step:last-child {
+    min-height: auto;
+}
+
+/* Step Icon Wrapper */
+.step-icon-wrapper {
+    width: 36px;
+    height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    margin-right: 12px;
+}
+
+.step-icon-wrapper i {
+    font-size: 20px;
+    color: #bbb;
+    transition: color 0.3s ease;
+}
+
+/* Step 1: Order Placed - Yellow Orange */
+.tracking-step.step-1.completed .step-icon-wrapper i,
+.tracking-step.step-1.active .step-icon-wrapper i {
+    color: #F4A100;
+}
+
+/* Step 2: Confirmed - Green */
+.tracking-step.step-2.completed .step-icon-wrapper i,
+.tracking-step.step-2.active .step-icon-wrapper i {
+    color: #2ECC71;
+}
+
+/* Step 3: Order Processing - Dark Red */
+.tracking-step.step-3.completed .step-icon-wrapper i,
+.tracking-step.step-3.active .step-icon-wrapper i {
+    color: #C0392B;
+}
+
+/* Step 4: On The Way - Blue */
+.tracking-step.step-4.completed .step-icon-wrapper i,
+.tracking-step.step-4.active .step-icon-wrapper i {
+    color: #2980B9;
+}
+
+/* Step 5: Delivered - Purple */
+.tracking-step.step-5.completed .step-icon-wrapper i,
+.tracking-step.step-5.active .step-icon-wrapper i {
+    color: #8E44AD;
+}
+
+
+/* Step Indicator (Dot + Line) */
+.step-indicator {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-right: 16px;
+    position: relative;
+}
+
+.step-dot {
+    width: 14px;
+    height: 14px;
+    border-radius: 50%;
+    background-color: #ddd;
+    border: 3px solid #ddd;
+    flex-shrink: 0;
+    z-index: 1;
+    transition: all 0.3s ease;
+    margin-top: 11px;
+}
+
+.tracking-step.completed .step-dot {
+    background-color: #28a745;
+    border-color: #28a745;
+}
+
+.tracking-step.active .step-dot {
+    background-color: #fff;
+    border-color: #28a745;
+    box-shadow: 0 0 0 3px rgba(40, 167, 69, 0.2);
+}
+
+/* Step Line */
+.step-line {
+    width: 3px;
+    height: 100%;
+    min-height: 32px;
+    background-color: #ddd;
+    position: absolute;
+    top: 25px;
+    left: 50%;
+    transform: translateX(-50%);
+    transition: background-color 0.3s ease;
+}
+
+.tracking-step.completed .step-line {
+    background-color: #28a745;
+}
+
+/* Step Label */
+.step-label {
+    font-size: 14px;
+    font-weight: 500;
+    color: #999;
+    padding-top: 8px;
+    transition: color 0.3s ease;
+    flex: 1;
+}
+
+/* Order Placed */
+.tracking-step.step-1.completed .step-label,
+.tracking-step.step-1.active .step-label {
+    color: #F4A100;   /* Yellowish Orange */
+    font-weight: 600;
+}
+
+/* Confirmed */
+.tracking-step.step-2.completed .step-label,
+.tracking-step.step-2.active .step-label {
+    color: #2ECC71;  /* Green */
+    font-weight: 600;
+}
+
+/* Order Processing */
+.tracking-step.step-3.completed .step-label,
+.tracking-step.step-3.active .step-label {
+    color: #C0392B; /* Dark Red */
+    font-weight: 600;
+}
+
+/* On The Way */
+.tracking-step.step-4.completed .step-label,
+.tracking-step.step-4.active .step-label {
+    color: #2980B9; /* Blue */
+    font-weight: 600;
+}
+
+/* Delivered */
+.tracking-step.step-5.completed .step-label,
+.tracking-step.step-5.active .step-label {
+    color: #8E44AD; /* Purple */
+    font-weight: 600;
+}
+
+
+/* Cancelled Order Section */
+.order-cancelled-section {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 30px 0;
+    background: #fff5f5;
+    border-radius: 8px;
+    margin: 10px 0;
+}
+
+.cancelled-icon {
+    width: 60px;
+    height: 60px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #dc3545;
+    border-radius: 50%;
+    margin-bottom: 12px;
+}
+
+.cancelled-icon i {
+    font-size: 32px;
+    color: #fff;
+}
+
+.cancelled-text {
+    font-size: 16px;
+    font-weight: 600;
+    color: #dc3545;
+}
+
+/* Order Type Link */
+.order-type-link {
+    display: block;
+    font-size: 13px;
+}
+
+/* Order Tender Type */
+.order-tender-type {
+    font-size: 13px;
+    color: #666;
+    margin-top: 8px;
+    padding-top: 12px;
+    border-top: 1px solid #eee;
+}
+
+.order-tender-type span {
+    font-weight: 600;
+    color: #333;
+}
+
+/* Responsive adjustments */
+@media (max-width: 480px) {
+    .order-tracking-card {
+        padding: 12px;
+    }
+
+    .order-header-section {
+        flex-direction: column;
+    }
+
+    .order-status-badge-wrap {
+        margin-top: 8px;
+    }
+
+    .step-icon-wrapper {
+        width: 30px;
+        height: 30px;
+    }
+
+    .step-icon-wrapper i {
+        font-size: 16px;
+    }
+
+    .step-dot {
+        width: 12px;
+        height: 12px;
+        margin-top: 9px;
+    }
+
+    .step-line {
+        min-height: 28px;
+        top: 21px;
+    }
+
+    .step-label {
+        font-size: 13px;
+        padding-top: 6px;
+    }
+
+    .tracking-step {
+        min-height: 46px;
+    }
+}
+
+/* Animation for step completion */
+@keyframes pulseGreen {
+    0% {
+        box-shadow: 0 0 0 0 rgba(40, 167, 69, 0.4);
+    }
+    70% {
+        box-shadow: 0 0 0 10px rgba(40, 167, 69, 0);
+    }
+    100% {
+        box-shadow: 0 0 0 0 rgba(40, 167, 69, 0);
+    }
+}
+
+.tracking-step.active .step-dot {
+    animation: pulseGreen 2s infinite;
+}
+

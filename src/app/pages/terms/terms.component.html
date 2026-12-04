@@ -1,0 +1,120 @@
+<app-header></app-header>
+
+<div class="section-heading" [style.background-color]="pos_header_message_color != '' ? pos_header_message_color : '#49ab43'">
+    <div class="container">
+    <h1>
+        {{'Terms & Conditions' | translate}}
+    </h1>
+    </div>
+</div>
+
+<nav class="header-mobile navbar bg-dark" [style.background-color]="pos_header_message_color != '' ? pos_header_message_color : '#49ab43'">
+    <div class="page-title">
+        <a class="arrow-back" routerLink="/profile">
+            <i class="feather-arrow-left"></i>
+        </a>
+        {{'Terms & Conditions' | translate}}
+    </div>
+</nav>
+
+<section class="section-content">
+<div class="container">
+    <div class="row">
+        <div class="col-sm-12" *ngIf="!loaded">
+            <div id="intro" *ngFor="let item of [0,1,2]">
+                <ngx-skeleton-loader
+                    [theme]="{ width: '120px', height: '25px', 'background-color': '#D3D3D3' }"></ngx-skeleton-loader>
+                <ngx-skeleton-loader
+                    [theme]="{ width: '310px', height: '20px', 'background-color': '#D3D3D3' }"></ngx-skeleton-loader>
+                <ngx-skeleton-loader
+                    [theme]="{ width: '310px', height: '20px', 'background-color': '#D3D3D3' }"></ngx-skeleton-loader>
+                <ngx-skeleton-loader
+                    [theme]="{ width: '310px', height: '20px', 'background-color': '#D3D3D3' }"></ngx-skeleton-loader>
+                <ngx-skeleton-loader
+                    [theme]="{ width: '310px', height: '20px', 'background-color': '#D3D3D3' }"></ngx-skeleton-loader>
+                <ngx-skeleton-loader
+                    [theme]="{ width: '310px', height: '20px', 'background-color': '#D3D3D3' }"></ngx-skeleton-loader>
+            </div>
+        </div>
+        <div class="col-sm-12" *ngIf="loaded">
+            <div id="intro" class="mb-4">
+                <div class="mb-3">
+                    <h2>Welcome to Limerr</h2>
+                </div>
+                <p>Limerr Technologies Pvt Ltd is an e-commerce, mobile app and custom web development
+                    company and https://limerrs.com/ is a Product of Limerr Technologies Pvt Ltd provide
+                    best online delivery services to make your business at top to reach your target
+                    customers provided and for that it gives custom website for any small and large company.
+                </p>
+            </div>
+            <div id="services" class="mb-4">
+                <div class="mb-3">
+                    <h3>1. Registration & Information
+                    </h3>
+                </div>
+                <p>All Merchants shall register on the https://limerrs.com/ Mobile App or as per the timely
+                    procedures informed by the Limerr Technologies Pvt Ltd to the specific merchent for
+                    registration as per their requirements for offering/selling their products on the
+                    various app or website of limerr by Limerr Technologies Pvt Ltd. Registration includes
+                    (but is not limited to) completing the on-boarding process, providing necessary KYC
+                    documents and linking your bank account.
+                </p>
+                <p>Merchant shall always provide true, accurate, valid, correct, complete and up to date
+                    information on the various app or website of limerr by Limerr Technologies Pvt Ltd. Such
+                    information shall include (and not be limited to) pricing, inventory, menu, customer
+                    data, inputs, bites, discount, taxes and other information as requested by Limerr
+                    Technologies Pvt Ltd from time to time.</p>
+                <p>Merchant shall at all times: (a) strictly comply with all applicable laws, now or
+                    hereafter in effect, relating to its performance of these T & Cs; (b) pay all fees and
+                    other charges required by such applicable law; and (c) obtain and maintain in full force
+                    and effect all licenses, permits, authorizations, registrations and qualification from
+                    any authority to the extent necessary to perform its obligations hereunder.</p>
+                <p>Merchant shall be solely liable for quality, efficiency, availability and merchantability
+                    of its products and services. Further, Merchant shall not offer, sell or deliver any
+                    products or services through the various app or website of limerr by Limerr Technologies
+                    Pvt Ltd Applications, which are illegal, banned, restricted or which are not in
+                    compliance with applicable laws.
+                </p>
+                <p>Merchant shall solely be responsible for payment of all applicable levies, duties, taxes
+                    and alike charges in relation to the products and services. This includes and is not
+                    limited to payment of GST.</p>
+                <p>In the event Limerr Technologies Pvt Ltd believes/notices that the Merchant is involved
+                    in any fraudulent activity/transaction or in any activity which is in breach of
+                    applicable law, these T&Cs or any other policy of Limerr Technologies Pvt Ltd, then
+                    Limerr Technologies Pvt Ltd would inter-alia have the right to withhold the amounts to
+                    be received by the Merchant from its Customer(s) and/or suspend your account till the
+                    resolution of the matter/dispute.</p>
+            </div>
+            <div id="privacy" class="mb-4">
+                <div class="mb-3">
+                    <h3>2. Ordering
+                    </h3>
+                </div>
+                <p>Various app or website of limerr by Limerr Technologies Pvt Ltd Applications enable the
+                    Merchants to offer, sell and take order for their products from the Customers (“Order”),
+                    by providing various details of their products.
+                </p>
+            </div>
+            <div id="yourContent" class="active">
+                <div class="mb-3">
+                    <h3>3. Self pick-up / Delivery</h3>
+                </div>
+                <p>Customers shall have the option of self pick-up of the Orders from the Merchant’s store,
+                    or getting the Order delivered to their address provided by them on the Limerr.</p>
+                <p>Please note that delivery of the Orders shall be done by the Merchant himself (or through
+                    a third party), hence the Merchant shall be solely liable and responsible in relation to
+                    delivery of the Orders to the Customers.
+                </p>
+                <p>Limerr Technologies Pvt Ltd does not provide delivery services, hence shall not be liable
+                    and responsible in relation to the delivery of the Orders to the Customers.</p>
+                <p>All disputes in relation to the delivery of Orders shall be directly settled by the
+                    Merchant with the Customers, without the intervention of Limerr Technologies Pvt Ltd.
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+</section>
+
+
+<app-footer></app-footer>

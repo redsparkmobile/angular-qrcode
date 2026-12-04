@@ -1,0 +1,236 @@
+<app-header></app-header>
+
+<nav class="navbar bg-dark" [style.background-color]="pos_header_message_color != '' ? pos_header_message_color : '#49ab43'">
+    <div class="page-title">{{'My Address' | translate}}</div>
+</nav>
+
+<section class="section-content">
+    <div class="container">
+        <div class="row">
+            <div class="col-sm-12">
+                <div class="" *ngIf="addressflag">
+                    <div class="d-flex flex-column" *ngIf="!loaded">
+                        <h6 class="mb-3 font-weight-bold">{{'Delivery Address' | translate}}</h6>
+                        
+                            <div class="address-radio address_box" *ngFor="let item of [0,1,2,3]">
+                                <ngx-skeleton-loader appearance="circle" [theme]="{ 
+                                        width :'100%',
+                                        margin:'0px',
+                                        height: '100px',
+                                       'background-color':'#D3D3D3',
+                                       'border-radius': '10px'
+                                      }">
+                                </ngx-skeleton-loader>
+                            </div>
+                        
+                        <ngx-skeleton-loader
+                            [theme]="{ width: '100%',height:'40px', 'border-radius': '10px', 'background-color':'#D3D3D3'}">
+                        </ngx-skeleton-loader>
+                    </div>
+
+                    <div class="d-flex flex-column" *ngIf="loaded">
+                        <div *ngIf="addressList.length != 0">
+                            <div class="select-address"
+                                *ngFor="let addressOne of addressList">
+                                <input type="radio" id="customRadioInline1" name="customRadioInline1"
+                                    class="address-radio">
+                                <label class="address-radio address_box" for="customRadioInline1">
+                                    <div (click)="setAddress(addressOne)">
+                                       
+                                            <div class="d-flex align-items-center mb-2">
+                                                <h6 class="mb-0" *ngIf="addressOne.type == 0">{{'Home' | translate}}</h6>
+                                                <h6 class="mb-0" *ngIf="addressOne.type == 1">{{'Work' | translate}}</h6>
+                                                <h6 class="mb-0" *ngIf="addressOne.type == 2">{{'Other' | translate}}</h6>
+                                                <div class="mb-0 badge badge-success"
+                                                    [style.background-color]="pos_header_message_color != '' ? pos_header_message_color : '#49ab43'"
+                                                    *ngIf="addressOne.set_default == 1"><i
+                                                        class="feather-check-circle"></i> {{'Default' | translate}}</div>
+                                            </div>
+                                            <p>{{addressOne.society_name}}</p>
+                                            <p>{{addressOne.house_no}},
+                                                {{addressOne.city}}, {{addressOne.state}},
+                                                {{addressOne.pincode}}</p>
+                                            <div class="adds_btn">
+                                                <a href="javascript:void(0);" data-toggle="modal"
+                                                    (click)="openAddressModel(addressOne)"
+                                                    class="btn  btn-outline-dark" data-target="#newaddressModal"><i
+                                                        class="feather-edit"></i></a>
+                                                <a href="javascript:void(0);" data-target="#deleteaddressModal"
+                                                    data-toggle="modal" (click)="deleteAddressModel(addressOne)"
+                                                    class="btn btn-outline-dark"><i class="feather-trash-2"></i></a>
+                                            </div>
+                                        
+                                    </div>
+                                </label>
+                            </div>
+                        </div>
+
+                        <a class="btn btn-primary" href="#" data-toggle="modal"
+                            [style.background-color]="pos_header_message_color != '' ? pos_header_message_color : '#49ab43'" [style.border-color]="pos_header_message_color != '' ? pos_header_message_color : '#49ab43'"
+                            (click)="addNewAddress()" data-target="#newaddressModal"> + {{'Add New Address' | translate}}
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<div class="modal fade modal-add-address" id="newaddressModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel"
+    aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title heading_font" *ngIf="!isAddEdit">{{'Add Delivery Address' | translate}}</h5>
+                <h5 class="modal-title heading_font" *ngIf="isAddEdit">{{'Update Delivery Address' | translate}}</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true" (click)="closeAddModel()"><i class="feather-x"></i></span>
+                </button>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label class="form-label">{{'Delivery Area' | translate}}</label>
+                    <div class="input-group">
+
+                        <input type="text" id="autocomplete" placeholder="{{'Search Location' | translate}}" class="form-control"
+                            ngx-google-places-autocomplete [(ngModel)]="selectedAddress"
+                            [options]="autocompleteOptions" (onAddressChange)="placeCallback($event)" />
+                        <div class="input-group-append"><button type="button" class="btn btn-outline-secondary">
+                                <i class="feather-map-pin"></i></button></div>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <agm-map [latitude]="latitude" [longitude]="longitude" [zoom]="zoom">
+                        <agm-marker [latitude]="latitude" [longitude]="longitude"></agm-marker>
+                    </agm-map>
+                </div>
+                <form class="w-100" #addressform="ngForm" (ngSubmit)="addAddress()">
+                    <div class="form-group"><label class="form-label">{{'Room No / Flat No / Floor' | translate}}</label>
+                        <input placeholder="{{'Room No / Flat No / Floor' | translate}}" type="text" class="form-control"
+                            [(ngModel)]="addressDetail.house_no" name="house_no" #house_no="ngModel">
+                    </div>
+                    <div class="form-group"><label class="form-label">{{'Area / Society / Street Name' | translate}}
+                            *</label>
+                        <input placeholder="{{'Area / Society / Street Name' | translate}}" type="text" class="form-control" required
+                            [(ngModel)]="addressDetail.society_name" name="society_name" #society_name="ngModel">
+                    </div>
+                    <div class="form-group"><label class="form-label">{{'Phone Number' | translate}} *</label>
+                        <input placeholder="{{'Phone Number' | translate}}" type="number" class="form-control" required
+                            [(ngModel)]="addressDetail.phone" name="phone" #phone="ngModel" pattern="[0-9]{8,12}">
+                        <span class="help-block" style="color: red;"
+                            *ngIf="phone.errors && (phone.touched || addressform.submitted)">
+                            {{'Phone number at least 8 digits required.' | translate}}
+                        </span>
+                    </div>
+                    <div class="form-group"><label class="form-label">{{'City' | translate}} </label>
+                        <input placeholder="{{'City' | translate}}" type="text" class="form-control" [(ngModel)]="addressDetail.city"
+                            name="city" #city="ngModel">
+                    </div>
+                    <div class="form-group"><label class="form-label">{{'State' | translate}} </label>
+                        <input placeholder="{{'State' | translate}}" type="text" class="form-control"
+                            [(ngModel)]="addressDetail.state" name="state" #state="ngModel">
+                    </div>
+                    <div class="form-group"><label class="form-label">{{'Pincode' | translate}} </label>
+                        <input placeholder="{{'Pincode' | translate}}" type="text" class="form-control"
+                            [(ngModel)]="addressDetail.pincode" name="pincode" (keypress)="keyPress($event);"
+                            minlength=4 maxlength=10 #pincode="ngModel">
+                    </div>
+                    <div class="form-group address_type">
+                        <div class="row form-row">
+                            <div class="col col-4">
+                            <div class="rediobtn" (click)="homeClick();">
+                                <input type="radio" required [(ngModel)]="addressDetail.type" name="type"
+                                    #type="ngModel" value="0">
+                                <label>
+
+                                    <span>{{'Home' | translate}}</span>
+                                </label>
+                            </div>
+                            </div>
+                            <div class="col col-4">
+                            <div class="rediobtn" (click)="workClick()">
+                                <input type="radio" required [(ngModel)]="addressDetail.type" name="type"
+                                    #type="ngModel" value="1">
+                                <label>
+
+                                    <span>{{'Work' | translate}}</span>
+                                </label>
+                            </div>
+                            </div>
+                            <div class="col col-4">
+                            <div class="rediobtn" (click)="otherClick()">
+                                <input type="radio" required [(ngModel)]="addressDetail.type" name="type"
+                                    #type="ngModel" value="2">
+                                <label>
+
+                                    <span>{{'Other' | translate}}</span>
+                                </label>
+                            </div>
+                            </div>
+                        </div>
+                    </div>
+                </form>
+                <div class="custom-checkbox">
+                    <input type="checkbox" class="" id="customCheckBox1"
+                        [checked]="isChecked == false" (change)="isAllSelected($event)">
+                    <label class="" for="customCheckBox1">{{'Default' | translate}}</label>
+                </div>
+
+
+
+               
+            </div>
+            <div class="modal-footer px-0">
+                <div class="row w-100">
+                <div class="col-6">
+                    <button type="button" class="btn btn-light btn-block" data-dismiss="modal"
+                        (click)="closeAddModel()">{{'Close' | translate}}</button>
+                </div>
+                <div class="col-6" *ngIf="!isAddEdit">
+                    <button type="button" class="btn btn-success btn-block" data-dismiss="modal"
+                        (click)="addAddress();" [disabled]="addressform.invalid"
+                        [style.background-color]="pos_header_message_color != '' ? pos_header_message_color : '#49ab43'">{{'Add' | translate}}</button>
+                </div>
+                <div class="col-6" *ngIf="isAddEdit">
+                    <button type="button" class="btn btn-success btn-block" data-dismiss="modal"
+                        (click)="updateAddress();" [disabled]="addressform.invalid"
+                        [style.background-color]="pos_header_message_color != '' ? pos_header_message_color : '#49ab43'">{{'Update' | translate}}</button>
+                </div>
+                </div>
+
+            </div>
+        </div>
+    </div>
+</div>
+
+<div class="modal fade" id="deleteaddressModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel"
+    aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-body">
+                <div class="confirmation-message">
+                    <div class="confirmation-icon">
+                        <img alt="#" src="assets/img/icon-address.png" class="img-fluid" />
+                    </div>
+                    <span>{{'Are you sure' | translate}}</span>
+                    {{'you want to delete address?' | translate}}
+                </div>
+                
+                <form class="">
+                    <div class="row text-center">
+                        <div class="col col-6">
+                                <a href="javascript:void(0);" class="btn btn-success btn-block" data-dismiss="modal"
+                                    aria-label="Close" (click)="confirm()">{{'Yes' | translate}}</a>
+                        </div>
+                        <div class="col col-6">
+                            <a href="javascript:void(0);" data-dismiss="modal" aria-label="Close"
+                            class="btn btn-danger btn-block">{{'No' | translate}}</a>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<app-footer></app-footer>

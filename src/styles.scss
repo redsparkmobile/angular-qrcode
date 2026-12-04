@@ -1,0 +1,409 @@
+@import "~@ng-select/ng-select/themes/default.theme.css";
+@import '~ngx-toastr/toastr';
+
+.pac-container {
+    z-index: 99999 !important;
+}
+
+
+.inputbox {
+	border: 1px solid #cccccc;
+	border-radius: 5px;
+	display: flex;
+	align-items: center;
+}
+.inputbox .form-control {
+	border: 0;
+	line-height: 30px;
+	height: auto;
+	padding: 10px 10px 10px 15px;
+	border-left: 1px solid #cccccc;
+	border-radius: 0 5px 5px 0px;
+}
+/* Chrome, Safari, Edge, Opera */
+.inputbox input::-webkit-outer-spin-button,
+.inputbox input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+/* Firefox */
+.inputbox input[type=number] {
+  -moz-appearance: textfield;
+}
+.custom-select-dropdown .ng-select.ng-select-opened .ng-select-container {
+	top: 0;
+	left: 0;
+	right: 0;
+}
+.custom-select-dropdown .ng-select.ng-select-single .ng-select-container {
+	height: 50px;
+}
+.custom-select-dropdown .ng-select .ng-select-container {
+    background: #ffffff;
+	border-radius: 5px 0px 0px 5px;
+    border: 0;
+	min-height: 50px;
+}
+.custom-select-dropdown .ng-select.ng-select-focused:not(.ng-select-opened) > .ng-select-container {
+    box-shadow:none;
+}
+.custom-select-dropdown .ng-select.ng-select-opened .ng-select-container {
+	z-index: 1001;
+	position: fixed;
+	background: #f7f7f7;
+}
+
+.custom-select-dropdown .ng-dropdown-panel {
+	background-color: #fff;
+	border: 0;
+	box-shadow: none;
+	left: 0;
+	top: 51px;
+	position: fixed !important;
+	right: 0;
+	bottom: 0 !important;
+	height: calc(100vh - 50px);
+}
+.custom-select-dropdown .ng-dropdown-panel .ng-dropdown-panel-items {
+	max-height: 100% !important;
+}
+.custom-select-dropdown .ng-dropdown-panel .ng-dropdown-panel-items .ng-option {
+	border-top: 1px solid #eeeeee;
+}
+.custom-select-dropdown span.flag-icon {
+    display: inline-block;
+    vertical-align: top;
+    margin-right: 10px;
+    position: relative;
+    top: 2px;
+}
+.custom-select-dropdown span.flag-icon img {
+	width: auto;
+	height: 20px;
+	display: block;
+	margin: 0;
+	border-radius: 5px;
+}
+.custom-select-dropdown .ng-select .ng-select-container .ng-value-container .ng-input > input {
+	cursor:pointer !important;
+}
+.custom-select-dropdown .ng-select.ng-select-single .ng-select-container .ng-value-container .ng-input {
+	top: 15px;
+}
+
+
+
+
+
+
+html[dir=rtl] {
+    body {
+        font-family: 'Cairo', sans-serif;
+        text-align: right;
+        direction: rtl;
+    }
+    .osahan-menu-fotter .col a {
+        padding: 11px 0px;
+        font-size: 10px;
+    }
+    .text-right {
+        text-align: left !important;
+    }
+    .text-left {
+        text-align: right !important;
+    }
+    .media-box .media-thumb {
+        left: 10px;
+        right: auto;
+    }
+    .media-box .media-body {
+        padding-left:100px;
+        padding-right: 0;
+    }
+    .float-right {
+        float: left !important;
+    }
+    .cart-item-name {
+        padding-left: 100px;
+        padding-right: 0;
+    }
+    .count-number {
+        left: 10px;
+        right:auto;
+    }
+    .cart-item-list .cart-item-total-price {
+        text-align: left;       
+    }
+    .address_box .badge {
+        margin-right: auto;
+        margin-left: 0;
+    }
+    .btn-group > .btn-group:not(:last-child) > .btn, .btn-group > .btn:not(:last-child):not(.dropdown-toggle) {
+        border-top-left-radius: 0;
+        border-bottom-left-radius: 0;
+    }
+    .btn-group > .btn-group:not(:first-child) > .btn, .btn-group > .btn:not(:first-child) {
+        border-top-right-radius: 0;
+        border-bottom-right-radius: 0;
+    }
+    .order-store-info .order_img {
+        float: right;
+        margin-left: 10px;
+        margin-right: 0;
+    }
+    .order-store-info {
+        padding: 0 0px 0 70px;
+    }
+    .table_no {
+        left: 0;
+        right: auto;
+    }
+    .detail_title::after {
+        right: 0;
+        left: auto;
+    }
+    .ml-auto {
+        margin-right: auto !important;
+        margin-left: 0 !important;
+    }
+    label {
+        text-align: right;
+    }
+    .item_qty {
+        float: right;
+    }
+    .tracking_wrap {
+        left: 10px;
+        right: auto;
+    }
+    .customer-details ul li {
+        overflow: hidden;
+    }
+    .customer-details ul li i {
+        float: right;
+        margin-left: .5rem;
+        margin-top: 4px;
+        margin-right: 0 !important;
+    }
+    .customer-details ul li img {
+        margin-left: .5rem;
+        margin-right: 0 !important;
+    }
+    .arrow-back {
+        margin-left: 10px;
+        margin-right: 0;
+    }
+    .arrow-back .feather-arrow-left::before {
+        content: "\e912";
+    }
+    .search_input i {
+        left: 0;
+        right: auto;
+    }
+    .close {
+        left:0px;
+        right: auto;
+    }
+    .modal-cart .close,
+    .infoModal .close {
+        left: 15px;
+    }
+    .single-store-details p i {
+        float: right;
+        margin-left: 10px;
+        position: relative;
+        top: 5px;
+    }
+    .single-item-box .single-item-thumb {
+        float: right;
+        margin-left: 15px;
+        margin-right: 0;
+    }
+    .select-item-size-box .item-size label span {
+        left: 0;
+        right: auto;
+    }
+    .custom-radio [type="radio"]:checked + label, 
+    .custom-radio [type="radio"]:not(:checked) + label {
+        padding-right: 30px;
+        padding-left: 0;
+    }
+    .custom-radio [type="radio"]:checked + label::before, 
+    .custom-radio [type="radio"]:not(:checked) + label::before {
+        right: 0;
+        left: auto;
+    }
+    .custom-radio [type="radio"]:checked + label::after, 
+    .custom-radio [type="radio"]:not(:checked) + label::after {
+        right: 4px;
+        left: auto;
+    }
+    .custom-radio [type="radio"]:checked, 
+    .custom-radio [type="radio"]:not(:checked),
+    .custom-checkbox [type="checkbox"]:checked, 
+    .custom-checkbox [type="checkbox"]:not(:checked) {
+        position: absolute;
+        right: -9999px;
+        left: auto;
+    }
+
+    .custom-checkbox [type="checkbox"]:checked + label, 
+    .custom-checkbox [type="checkbox"]:not(:checked) + label {
+        padding-right: 30px;
+        padding-left: 0;
+    }
+    .custom-checkbox [type="checkbox"]:checked + label::before, 
+    .custom-checkbox [type="checkbox"]:not(:checked) + label::before {
+        right: 0;
+        left: auto;
+    }
+    .custom-checkbox [type="checkbox"]:checked + label::after, 
+    .custom-checkbox [type="checkbox"]:not(:checked) + label::after {
+        right:2px;
+        left: auto;
+    }
+    .select-address [type="radio"]:checked, 
+    .select-address [type="radio"]:not(:checked) {
+        left: 0;
+        right: -9999px;
+    }
+    .card-header i {
+        left: 0;
+        right: auto;
+    }
+    .modal-cart .btn-add-cart {
+        margin-right: auto;
+        margin-left: 0;
+    }
+    .profile-navigation > a span {
+        margin-left: 10px;
+        margin-right: 0;
+    }
+    .plu_type_icon {
+        margin-left: 8px;
+        margin-right: 0;
+    }
+    .storename {
+        text-align: right;
+        margin-right: 10px;
+        margin-left: auto;
+    }
+    .delivery-timeline {
+        text-align: right;
+    }
+    .delivery-timeline span {
+        margin-right: 10px;
+        margin-left: 0;
+    }
+    .input-group > .input-group-append > .btn, .input-group > .input-group-append > .input-group-text, .input-group > .input-group-prepend:first-child > .btn:not(:first-child), .input-group > .input-group-prepend:first-child > .input-group-text:not(:first-child), .input-group > .input-group-prepend:not(:first-child) > .btn, .input-group > .input-group-prepend:not(:first-child) > .input-group-text {
+        border-top-right-radius: 0;
+        border-bottom-right-radius: 0;
+        border-top-left-radius: 5px;
+        border-bottom-left-radius: 5px;
+    }
+    .input-group-append {
+        margin-right: -1px;
+        margin-left: 0;
+    }
+    .input-group > .custom-select:not(:last-child), .input-group > .form-control:not(:last-child) {
+        border-top-left-radius: 0;
+        border-bottom-left-radius: 0;
+        border-top-right-radius: 5px;
+        border-bottom-right-radius: 5px;
+    }
+    .table_number {
+        float: left;
+    }
+    .slider-popular div.slick-list {
+        padding: 0 0px 0 50px !important;
+    }
+    .slider-popular .slick-slide {
+        margin: 0 0px 0 10px;
+    }
+    .food-categories-items div.slick-list {
+        padding: 0 0px 0 20px !important;
+    }
+    .food-categories-items .slick-slide {
+        margin: 0 0px 0 10px;
+    }
+    .trending-price {
+        right: 5px;
+        left: auto;
+        padding: 1px 10px;
+        font-weight: 700;
+        top: 5px;
+    }
+    .change-store {
+        margin: 0 10px 0 0px;
+    }
+    .alert-stripe span {
+        font-size: 12px;
+    }
+    .alert-stripe .button-close {
+        right: 10px;
+        left: auto;
+    }
+    .alert-stripe .app-logo {
+        right: 40px;
+        left: auto;
+    }
+    .alert-stripe .button-app {
+        float: left;
+    }
+    .payment-type-box button .cardicon {
+        margin-left: 15px;
+        margin-right: 0;
+    }
+    .payment-type-box button {
+        text-align: right;
+    }
+    .payment-type-box button i {
+        left: 15px;
+        right: auto;
+    }
+    .payment-type-box button .feather-chevron-right::before {
+        content: "\e92f";
+    }
+    .cardtext {
+        text-align: right;
+    }
+    .table-order-value {
+        left: 10px;
+        right: auto;
+    } 
+    .input-group > .input-group-append:last-child > .btn:not(:last-child):not(.dropdown-toggle), .input-group > .input-group-append:last-child > .input-group-text:not(:last-child), .input-group > .input-group-append:not(:last-child) > .btn, .input-group > .input-group-append:not(:last-child) > .input-group-text, .input-group > .input-group-prepend > .btn, .input-group > .input-group-prepend > .input-group-text {
+        border-top-left-radius: 0;
+        border-bottom-left-radius: 0;
+        border-top-right-radius: .25rem;
+        border-bottom-right-radius: .25rem;
+    }
+    .input-group > .custom-select:not(:first-child), .input-group > .form-control:not(:first-child) {
+        border-top-left-radius: 5px;
+        border-bottom-left-radius: 5px;
+        border-top-right-radius: 0;
+        border-bottom-right-radius: 0;
+    }
+    .quantity_count,
+    .filter-count {
+        left:5px;
+        right: auto;
+    }
+    .single-item-content {
+        padding-right: 75px;
+        padding-left: 0;
+    }
+    .single-item-box h6 {
+        padding-left: 30px;
+        padding-right: 0;
+    }
+
+
+
+
+
+
+
+
+
+}

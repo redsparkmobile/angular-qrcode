@@ -1,0 +1,139 @@
+<header class="section-header">
+    <section class="header-main shadow-sm bg-white">
+        <div class="container">
+            <div class="row align-items-center">
+                <div class="col-1">
+                    <a routerLink="/home" class="brand-wrap mb-0">
+                        <img class="img-fluid" [src]="storeDataLive.logo" (error)="updateUrl($event)">
+                    </a>
+                </div>
+
+                <div class="col-2 d-flex align-items-center m-none">
+                    <div class="dropdown mr-3">
+                    </div>
+                </div>
+
+                <div class="col-8">
+                    <div class="d-flex align-items-center justify-content-end pr-4">
+                        <a routerLink="/home" class="widget-header mr-4 text-dark">
+                            <div class="icon d-flex align-items-center">
+                                <i class="feather-search h6 mr-2 mb-0"></i> <span>{{'Search' | translate}}</span>
+                            </div>
+                        </a>
+                        <a routerLink="/login" class="widget-header mr-4 text-dark m-none" *ngIf="tokenFlag">
+                            <div class="icon d-flex align-items-center">
+                                <i class="feather-user h6 mr-2 mb-0"></i> <span>{{'Sign in' | translate}}</span>
+                            </div>
+                        </a>
+                        <div class="dropdown mr-4 m-none" *ngIf="!tokenFlag">
+                            <a href="#" class="dropdown-toggle text-dark py-3 d-block" id="dropdownMenuButton"
+                                data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
+                                Hi
+                                <span *ngIf="!userData.name">{{'there' | translate}} !</span> {{userData.name}}
+                            </a>
+                            <div class="dropdown-menu dropdown-menu-right" aria-labelledby="dropdownMenuButton">
+                                <a class="dropdown-item" routerLink="/my-account">{{'My account' | translate}}</a>
+                                <a class="dropdown-item" routerLink="/myorder">{{'My Order' | translate}}</a>
+                                <a class="dropdown-item" routerLink="/contact">{{'Contant us' | translate}}</a>
+                                <a class="dropdown-item" routerLink="/terms">{{'Term of use' | translate}}</a>
+                                <a class="dropdown-item" routerLink="/privacy">{{'Privacy policy' | translate}}</a>
+                                <a class="dropdown-item" (click)="logout()">{{'Logout' | translate}}</a>
+                            </div>
+                        </div>
+                        <a routerLink="/checkout" class="widget-header mr-4 text-dark">
+                            <div class="icon d-flex align-items-center">
+                                <i class="feather-shopping-cart h6 mr-2 mb-0"></i> <span>{{'Cart' | translate}}</span>
+                            </div>
+                        </a>
+                       
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+</header>
+
+<div class="modal fade" id="exampleModal" tabindex="-1" role="dialog" aria-labelledby="exampleModalLabel"
+    aria-hidden="true">
+    <div class="modal-dialog modal-dialog-centered">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h5 class="modal-title">Filter</h5>
+                <button type="button" class="close" data-dismiss="modal" aria-label="Close">
+                    <span aria-hidden="true">&times;</span>
+                </button>
+            </div>
+            <div class="modal-body p-0">
+                <div class="osahan-filter">
+                    <div class="filter">
+                        <div class="p-3 bg-light border-bottom">
+                            <h6 class="m-0">SORT BY</h6>
+                        </div>
+                        <div class="custom-control border-bottom px-0  custom-radio">
+                            <input type="radio" id="customRadio1f" name="location" class="custom-control-input" checked>
+                            <label class="custom-control-label py-3 w-100 px-3" for="customRadio1f">Top Rated</label>
+                        </div>
+                        <div class="custom-control border-bottom px-0  custom-radio">
+                            <input type="radio" id="customRadio2f" name="location" class="custom-control-input">
+                            <label class="custom-control-label py-3 w-100 px-3" for="customRadio2f">Nearest Me</label>
+                        </div>
+                        <div class="custom-control border-bottom px-0  custom-radio">
+                            <input type="radio" id="customRadio3f" name="location" class="custom-control-input">
+                            <label class="custom-control-label py-3 w-100 px-3" for="customRadio3f">Cost High to
+                                Low</label>
+                        </div>
+                        <div class="custom-control border-bottom px-0  custom-radio">
+                            <input type="radio" id="customRadio4f" name="location" class="custom-control-input">
+                            <label class="custom-control-label py-3 w-100 px-3" for="customRadio4f">Cost Low to
+                                High</label>
+                        </div>
+                        <div class="custom-control border-bottom px-0  custom-radio">
+                            <input type="radio" id="customRadio5f" name="location" class="custom-control-input">
+                            <label class="custom-control-label py-3 w-100 px-3" for="customRadio5f">Most Popular</label>
+                        </div>
+                        <div class="p-3 bg-light border-bottom">
+                            <h6 class="m-0">FILTER</h6>
+                        </div>
+                        <div class="custom-control border-bottom px-0  custom-checkbox">
+                            <input type="checkbox" class="custom-control-input" id="defaultCheck1" checked>
+                            <label class="custom-control-label py-3 w-100 px-3" for="defaultCheck1">Open Now</label>
+                        </div>
+                        <div class="custom-control border-bottom px-0  custom-checkbox">
+                            <input type="checkbox" class="custom-control-input" id="defaultCheck2">
+                            <label class="custom-control-label py-3 w-100 px-3" for="defaultCheck2">Credit Cards</label>
+                        </div>
+                        <div class="custom-control border-bottom px-0  custom-checkbox">
+                            <input type="checkbox" class="custom-control-input" id="defaultCheck3">
+                            <label class="custom-control-label py-3 w-100 px-3" for="defaultCheck3">Alcohol
+                                Served</label>
+                        </div>
+                        <div class="p-3 bg-light border-bottom">
+                            <h6 class="m-0">ADDITIONAL FILTERS</h6>
+                        </div>
+                        <div class="px-3 pt-3">
+                            <input type="range" class="custom-range" min="0" max="100" name="minmax">
+                            <div class="form-row">
+                                <div class="form-group col-6">
+                                    <label>Min</label>
+                                    <input class="form-control" placeholder="$0" type="number">
+                                </div>
+                                <div class="form-group text-right col-6">
+                                    <label>Max</label>
+                                    <input class="form-control" placeholder="$1,0000" type="number">
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-footer p-0 border-0">
+                <div class="col-6 m-0 p-0">
+                    <button type="button" class="btn border-top btn-lg btn-block" data-dismiss="modal">Close</button>
+                </div>
+                <div class="col-6 m-0 p-0">
+                    <button type="button" class="btn btn-primary btn-lg btn-block">Apply</button>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

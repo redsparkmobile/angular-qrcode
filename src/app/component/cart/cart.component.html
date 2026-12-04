@@ -1,0 +1,118 @@
+<!-- <div class="cart_sidebar verflow-hidden sticky_sidebar">
+
+
+    <h6 class="mb-2 font-weight-bold">Your Order</h6>
+
+    <div class="whitebox bordered  shadow-sm overflow-hidden clearfix bg-white mb-3" *ngIf="loaded">
+    <div class="bg-white clearfix" *ngFor="let item of cartData; let i= index">
+        <div class="cart-item-list clearfix" >
+
+            <div class=" clearfix w-100 d-block">
+            <div class="m-0 cart_item_name clearfix">
+                
+                    <span class="plu_type_egg plu_type_icon" alt=""
+                        *ngIf="item.plu_type == 2">
+                        <span></span>
+                    </span>
+                    <span class="plu_type_nonveg plu_type_icon" alt=""
+                        *ngIf="item.plu_type == 1">
+                        <span></span>
+                    </span>
+                    <span class="plu_type_veg plu_type_icon" alt=""
+                        *ngIf="item.plu_type == 0">
+                        <span></span>
+                    </span>
+                 {{item.name}}
+                 
+            <div class=" clearfix w-100 d-block base_price">
+                 {{currency_symbol}} {{item.price}}
+              </div>
+            </div>
+
+          
+              
+           
+            <div class="count-number float-right">
+                <button type="button" class="btn-sm left dec btn btn-light text-danger" >
+                     <i class="feather-minus"></i>
+                     </button>
+                     <span class="count-number-input" type="text">{{item.quantity}}</span>
+                     <button type="button" class="btn-sm right inc btn btn-light text-success"> 
+                         <i class="feather-plus"></i> 
+                </button>
+            </div>
+            <div class="item-price">
+                {{currency_symbol}} {{item.calPrice}}
+            </div>
+        </div>
+            <div *ngIf="item?.addOnItemAry">
+                <div class="cart_addon_wrap clearfix">
+                <div class="add-item-name clearfix" *ngFor="let addon of item?.addOnItemAry">
+                    <div class="addon_item_name"> + {{addon.name}} </div> <div class="add-item-price">{{addon.price}}</div>
+                </div>
+                <div *ngIf="item?.removeItemAry">
+                    <div class="remove-item-name" *ngFor="let remove of item?.removeItemAry">
+                      <div class="remove-item-price">- {{remove.name}}</div>
+                    </div>
+                  </div>
+
+              </div>
+              </div>
+
+              
+
+        </div>
+    </div>
+    </div>
+ 
+
+<div class="whitebox bordered  shadow-sm overflow-hidden bg-white mb-3" *ngIf="!loaded">
+    <div class="bg-white p-3 clearfix border-bottom">
+        <div class="m-0" *ngIf="userData"> 
+            <ngx-skeleton-loader [theme]="{ width: '50px', height: '15px', 'background-color':'#D3D3D3'}">
+        </ngx-skeleton-loader></div>
+        <p class="mb-1"><ngx-skeleton-loader [theme]="{ width: '120px', height: '20px', 'background-color':'#D3D3D3'}">
+        </ngx-skeleton-loader>
+            <span class="float-right text-dark"><ngx-skeleton-loader [theme]="{ width: '80px', height: '20px', 'background-color':'#D3D3D3'}">
+            </ngx-skeleton-loader></span></p>
+            <p class="mb-1"><ngx-skeleton-loader [theme]="{ width: '120px', height: '20px', 'background-color':'#D3D3D3'}">
+            </ngx-skeleton-loader>
+                <span class="float-right text-dark"><ngx-skeleton-loader [theme]="{ width: '80px', height: '20px', 'background-color':'#D3D3D3'}">
+                </ngx-skeleton-loader></span></p>
+        <div *ngIf="finalTax.length != 0">
+            <div *ngFor="let item of finalTax">
+                <p class="mb-1">
+                    <ngx-skeleton-loader [theme]="{ width: '120px', height: '20px', 'background-color':'#D3D3D3'}">
+                </ngx-skeleton-loader> 
+                <span class="float-right text-dark">
+                    <ngx-skeleton-loader [theme]="{ width: '80px', height: '20px', 'background-color':'#D3D3D3'}">
+                </ngx-skeleton-loader></span>
+            </p>
+            </div>
+        </div>  
+        <hr>
+        <h6 class="font-weight-bold mb-0"><ngx-skeleton-loader [theme]="{ width: '120px', height: '25px', 'background-color':'#D3D3D3'}">
+        </ngx-skeleton-loader>
+        <span class="float-right"><ngx-skeleton-loader [theme]="{ width: '80px', height: '25px', 'background-color':'#D3D3D3'}">
+        </ngx-skeleton-loader></span></h6>
+       
+    </div>
+    </div>
+
+    <div class="whitebox bordered  shadow-sm overflow-hidden bg-white mb-3" *ngIf="loaded">
+    <div class="bg-white p-3 clearfix ">
+    <div class="user_head" *ngIf="userData"> {{userData.name}}</div>
+        <div class="mb-1 bill_summary_main">Item Total<span class="float-right text-dark">{{currency_symbol}} {{itemTotal}}</span></div>
+        <div *ngIf="finalTax.length != 0">
+            <div *ngFor="let item of finalTax">
+                <div class="mb-1 bill_summary">{{item.display_name}} <span class="float-right text-dark">{{currency_symbol}} {{item.tax_cal | number : '1.2-2'}}</span></div>
+            </div>
+        </div>  
+        <div class="mb-1 bill_summary" *ngIf="deliveryBtn == 2 && storeDetailData.deliver_charge_km > 0 && this.pickupBtn == 0">Delivery Fees<span class="text-info ml-1"></span><span class="float-right text-dark">{{currency_symbol}} {{distance_total | number : '1.2-2'}}</span></div>
+        <hr>
+        <h6 class="font-weight-bold mb-0">TO PAY <span class="float-right">{{currency_symbol}} {{subTotal}}</span></h6>
+      
+    </div>
+    </div>
+ 
+</div> -->

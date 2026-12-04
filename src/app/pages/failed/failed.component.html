@@ -1,0 +1,26 @@
+<app-header></app-header>
+
+<div class="d-none">
+    <div class="p-3 d-flex align-items-center"
+        [style.background-color]="pos_header_message_color != '' ? pos_header_message_color : '#49ab43'">
+        <a class="toggle togglew toggle-2" href="#"><span></span></a>
+        <h4 class="font-weight-bold m-0 text-white heading_font text-center">{{'Payment failed' | translate}}</h4>
+    </div>
+</div>
+<div class="py-5 osahan-coming-soon d-flex justify-content-center align-items-center bg-white h-100">
+    <div class="col-md-6">
+
+        <div class=" text-center p-4 ">
+            <img alt="#" src="assets/img/thumbs-up.png" class="img-fluid mx-auto d-block thankimg">
+            <h1 class="font-weight-bold thankyou_head">{{'Payment failed' | translate}}</h1>
+            <h6 class="font-weight-bold mb-3">{{'Your payment has been failed' | translate}}</h6>
+
+            <p class="mb-3 clearfix">{{'Please try again to place your order' | translate}}</p>
+            <a routerLink="/home" class="pad_btm">
+                <p>{{'Back to Home' | translate}}</p>
+            </a>
+        </div>
+    </div>
+</div>
+
+<app-footer></app-footer>

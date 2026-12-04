@@ -1,0 +1,157 @@
+<app-header></app-header>
+
+<ngx-spinner bdColor="" size="default" color="#000000" type="ball-spin" [fullScreen]="true">
+</ngx-spinner>
+
+<nav class="navbar bg-dark" [style.background-color]="pos_header_message_color != '' ? pos_header_message_color : '#49ab43'">
+    <div class="page-title">{{'My Orders' | translate}}</div>
+</nav>
+
+<section class="section-content">
+    <div class="container">
+        <div class="order-listing" *ngIf="!loaded">
+            <div *ngFor="let item of [0, 1, 2,]">
+                <div class="orderbox">                   
+                        <div class="orderbox-content">
+                            <div class="row">
+                                <div class="col-lg-12">
+                                    <ngx-skeleton-loader
+                                        [theme]="{ width: '150px',height:'25px', 'border-radius': '10px', 'background-color':'#D3D3D3'}">
+                                    </ngx-skeleton-loader>
+                                    <p class="float-right">
+                                        <ngx-skeleton-loader
+                                            [theme]="{ width: '70px',height:'25px', 'border-radius': '10px', 'background-color':'#D3D3D3'}">
+                                        </ngx-skeleton-loader>
+                                    </p>
+                                </div>
+                                <div class="col-lg-12">
+                                    <ngx-skeleton-loader
+                                        [theme]="{ width: '150px',height:'20px', 'background-color':'#D3D3D3'}">
+                                    </ngx-skeleton-loader>
+                                    <p class="mb-1 orderno_text">
+                                        <ngx-skeleton-loader
+                                            [theme]="{ width: '150px',height:'20px', 'background-color':'#D3D3D3'}">
+                                        </ngx-skeleton-loader>
+                                    </p>
+                                    <ngx-skeleton-loader
+                                        [theme]="{ width: '150px',height:'20px', 'background-color':'#D3D3D3'}">
+                                    </ngx-skeleton-loader>
+                                    <p class="mb-1 orderno_text">
+                                        <ngx-skeleton-loader
+                                            [theme]="{ width: '150px',height:'20px', 'background-color':'#D3D3D3'}">
+                                        </ngx-skeleton-loader>
+                                    </p>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="orderbox-footer">
+                        <div class="row">
+                            <div class="col col-7">
+                                <ngx-skeleton-loader
+                                    [theme]="{ width: '150px',height:'30px', 'border-radius': '10px', 'background-color':'#D3D3D3'}">
+                                </ngx-skeleton-loader>                               
+                            </div>
+                            <div class="col col-5 text-right">
+                                <ngx-skeleton-loader
+                                [theme]="{ width: '70px',height:'30px', 'border-radius': '10px', 'background-color':'#D3D3D3'}">
+                            </ngx-skeleton-loader>
+                            </div>
+                        </div>
+                        </div>                    
+                </div>
+            </div>
+        </div>
+
+        <div class="order-listing" *ngIf="loaded" >
+            <div *ngFor="let order of orderList | paginate: { id: 'pagination1', itemsPerPage: 10, currentPage: p, totalItems: orderlisttotal}">
+                <div class="orderbox">
+                    <div class="orderbox-content">
+                        <div class="order-store-info clearfix">
+                            <!-- <div class="order_img">
+                                <img [src]="order.tender_profile_image" onerror="this.src='assets/img/popular5.png';" class="img-fluid">
+                            </div> -->
+                            <h6 class="store_name">{{order?.order_store?.name}}</h6>
+                            <div class="table_no" *ngIf="order.table_id != 0">
+                                {{'Table' | translate}}: {{order?.order_table?.title}}
+                            </div>
+                        </div>
+                                          
+                        <div class="row form-row">
+                            <div class="col col-6">
+                                <div class="order-basic-detail">
+                                {{'Order Number' | translate}}
+                                <span *ngIf="order.store_order_sequence_id > 0">
+                                    #{{order.store_order_id}} ({{'Invoice No.' | translate}}:
+                                    {{order.store_order_sequence_id}})</span>
+                                <span *ngIf="order.store_order_sequence_id == 0 || order.store_order_sequence_id == ''">
+                                        #{{order.store_order_id}}</span>
+                                </div>
+                            </div>
+                            <div class="col col-6">
+                                <div class="order-basic-detail">
+                                {{'Order Created' | translate}}
+                                <span><i class="feather-clock"></i>
+                                    {{order.created_at}}
+                                </span>
+                                </div>
+                            </div>
+                            <div class="col col-6">
+                                <div class="order-basic-detail">
+                                {{'Total Amount' | translate}}
+                                <span>
+                                    {{currency_symbol}} {{order.grand_total | number : '1.2-2'}}
+                                </span>
+                                </div>
+                            </div>
+                        </div>                        
+                    </div>
+                    <div class="orderbox-footer">
+                        <div class="row form-row align-items-center">
+                            <div class="col col-7">
+                            <div class="order-status Pending" *ngIf="order.order_status == 3">
+                                <span class="text mall">{{'Order Pending' | translate}}</span>
+                            </div>
+                            <div class="order-status Accept" *ngIf="order.order_status == 4">
+                                <span class="text mall">{{'Order Accepted' | translate}}</span>
+                            </div>
+                            <div class="order-status Processing" *ngIf="order.order_status == 6">
+                                <span class="text mall">{{'Order Processing' | translate}}</span>
+                            </div>
+                            <div class="order-status Delivery" *ngIf="order.order_status == 5">
+                                <span class="text mall">{{'Order In delivery' | translate}}</span>
+                            </div>
+                            <div class="order-status Ready" *ngIf="order.order_status == 7">
+                                <span class="text mall">{{'Order Ready' | translate}}</span>
+                            </div>
+                            <div class="order-status Delivered" *ngIf="order.order_status == 1">
+                                <span class="text mall">{{'Order Delivered' | translate}}</span>
+                            </div>
+                            <div class="order-status Cancel" *ngIf="order.order_status == 2">
+                                <span class="text mall">{{'Order Cancelled' | translate}}</span>
+                            </div>
+                            </div>
+                            <div class="col col-5 text-right">
+                            <a class="btn btn-primary btn-view"
+                                (click)="viewDetail(order)"
+                                [style.background-color]="pos_header_message_color != '' ? pos_header_message_color : '#49ab43'">
+                                {{'View Details' | translate}}</a>
+                            </div>
+                        </div>
+                    </div>
+
+                   
+                </div>                             
+            </div>
+            <pagination-controls *ngIf="orderList.length > 9" id="pagination1" (pageChange)="paginateOrder($event)"
+                class="pagination-next-prev" maxSize="0">
+            </pagination-controls>  
+            <div class="no-order-found" *ngIf="orderList.length == 0 && loaded">
+                <img alt="#" src="assets/img/no_order.png" class="img-fluid">
+                <h3> {{'No Orders Found' | translate}}</h3>
+            </div>
+        </div>
+        
+    </div>
+</section>
+
+<app-footer></app-footer>
